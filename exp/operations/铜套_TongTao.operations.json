@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.0",
+  "part": "铜套_TongTao",
+  "plan_sha1": "b4b422becab610069e27e504876a969d71c7f0d3",
+  "stock": "毛坯_TongTao.step",
+  "frame": { "unit": "mm", "axis": "Z", "z_positive": "right" },
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "钻孔 φ30、粗镗 φ33、精镗 φ35 按通孔处理：原文只给直径、未给深度，且工序 4 的精镗孔要贯通全长。",
+      "scope": "execution"
+    },
+    {
+      "id": "A2",
+      "text": "径向油孔的角向位置取 +X：原文只给‘孔轴线距右端面 17mm’，未给角向；角向不影响功能，只影响观察方向。直径与轴向位置仍是文本值。",
+      "scope": "geometry"
+    },
+    {
+      "id": "A3",
+      "text": "倒角 C 值取 1.0mm：文本只写‘倒角 / 并倒角’，未给 C 值；按常规 C1 仅用于可视化，不作为‘文本已给’的已验证结论。端部内外缘都按 C1 建，以免成品端面出现未倒角的尖边。",
+      "scope": "visual"
+    }
+  ],
+  "ops": [
+    {
+      "no": "1",
+      "name": "下料",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "2",
+      "name": "车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 42.0,
+          "z_ref": "right_face",
+          "from": -20.0,
+          "to": 0.0,
+          "source": "text",
+          "note": "粗车外圆至 φ42，自右端面向内 20mm"
+        },
+        {
+          "type": "face_end",
+          "side": "+Z",
+          "target_length": 40.0,
+          "source": "pending",
+          "note": "粗车端面‘见平即可’，句中未给去除量；本版不执行，留给人工确认"
+        },
+        {
+          "type": "drill",
+          "dia": 30.0,
+          "through": true,
+          "source": "assumption",
+          "assumption": "A1",
+          "note": "钻孔 φ30，通孔（原文未给深度）"
+        },
+        {
+          "type": "bore",
+          "dia": 33.0,
+          "through": true,
+          "source": "assumption",
+          "assumption": "A1",
+          "note": "粗车内孔 φ33，通孔（原文未给深度）"
+        }
+      ]
+    },
+    {
+      "no": "3",
+      "name": "车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 42.0,
+          "z_ref": "left_face",
+          "from": 0.0,
+          "to": 20.0,
+          "source": "text",
+          "note": "倒头后车另一端外圆至 φ42，接上序；本端毛坯长 20mm"
+        },
+        {
+          "type": "face_end",
+          "side": "-Z",
+          "target_length": 36.0,
+          "source": "text",
+          "note": "车端面保证总长 36"
+        }
+      ]
+    },
+    {
+      "no": "4",
+      "name": "精车",
+      "kind": "quasi_removal",
+      "actions": [
+        {
+          "type": "face_end",
+          "side": "+Z",
+          "target_length": 35.0,
+          "source": "text",
+          "note": "精车右端面，保证总长 35（中间尺寸）"
+        },
+        {
+          "type": "bore",
+          "dia": 35.0,
+          "through": true,
+          "source": "assumption",
+          "assumption": "A1",
+          "note": "精车内孔 φ35，通孔（原文未给深度）"
+        },
+        {
+          "type": "chamfer_inner",
+          "dia": 35.0,
+          "c": 1.0,
+          "z_ref": "right_face",
+          "at": 0.0,
+          "source": "assumption",
+          "assumption": "A3",
+          "note": "文本有‘倒角’，C 值未给；右端内孔口 C1（仅可视化）"
+        },
+        {
+          "type": "groove_inner",
+          "dia": 36.0,
+          "bore_dia": 35.0,
+          "width": 24.0,
+          "z_ref": "right_face",
+          "center_offset": -17.0,
+          "source": "derived",
+          "note": "槽底 φ36 = 35 + 2×0.5；槽长 24；槽中心与油孔同轴（距右端面 17），由工序 6 的孔位与‘注意孔与润滑槽的相对位置’推出"
+        }
+      ]
+    },
+    {
+      "no": "5",
+      "name": "精车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 39.0,
+          "z_ref": "left_face",
+          "from": 0.0,
+          "to": 35.0,
+          "source": "text",
+          "note": "精车外圆至 φ39；本序开始时总长 35"
+        },
+        {
+          "type": "face_end",
+          "side": "-Z",
+          "target_length": 34.0,
+          "source": "text",
+          "note": "精车另一端面，保证总长 34"
+        },
+        {
+          "type": "chamfer_outer",
+          "dia": 39.0,
+          "c": 1.0,
+          "z_ref": "left_face",
+          "at": 0.0,
+          "source": "assumption",
+          "assumption": "A3",
+          "note": "文本‘并倒角’；左端外圆口 C1（仅可视化）"
+        },
+        {
+          "type": "chamfer_outer",
+          "dia": 39.0,
+          "c": 1.0,
+          "z_ref": "right_face",
+          "at": 0.0,
+          "source": "assumption",
+          "assumption": "A3",
+          "note": "未注倒角；右端外圆口 C1（仅可视化）"
+        },
+        {
+          "type": "chamfer_inner",
+          "dia": 35.0,
+          "c": 1.0,
+          "z_ref": "left_face",
+          "at": 0.0,
+          "source": "assumption",
+          "assumption": "A3",
+          "note": "未注倒角；左端内孔口 C1（仅可视化）"
+        }
+      ]
+    },
+    {
+      "no": "6",
+      "name": "钳",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "radial_hole",
+          "dia": 5.0,
+          "depth": 2.0,
+          "z_ref": "right_face",
+          "center_offset": -17.0,
+          "angle_deg": 0.0,
+          "start_dia": 39.0,
+          "source": "derived",
+          "assumption": "A2",
+          "note": "直径 φ5、距右端面 17 为文本；深度 (39-35)/2 = 2 由内外径推出；角向 +X 为假设 A2"
+        }
+      ]
+    },
+    {
+      "no": "7",
+      "name": "检验",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "8",
+      "name": "入库",
+      "kind": "neutral",
+      "actions": []
+    }
+  ]
+}

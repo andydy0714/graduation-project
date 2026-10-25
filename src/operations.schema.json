@@ -1,0 +1,86 @@
+{
+  "title": "operations",
+  "schema_version": "1.0",
+  "_note": "重演的可执行层契约：process_plan 说文本要求什么，operations 说每一步从哪里切到哪里。动作的 type 决定哪些字段必填，零依赖校验器不表达 oneOf，缺字段由 ops_audit.check_structure 报出。source 与 assumptions 让『文本直给 / 规则推出 / 假设 / 待确认』在日志里可查。数值字段允许 null，但只在 source=pending（缺值且不猜）时使用；其余动作必须给数，重演也不会执行 pending 动作。",
+  "type": "object",
+  "required": ["schema_version", "part", "plan_sha1", "stock", "ops"],
+  "additionalProperties": false,
+  "properties": {
+    "_note": { "type": "string" },
+    "schema_version": { "type": "string", "enum": ["1.0"] },
+    "part": { "type": "string", "minLength": 1 },
+    "plan_sha1": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "stock": { "type": "string", "minLength": 1 },
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "unit": { "type": "string", "enum": ["mm"] },
+        "axis": { "type": "string", "enum": ["Z"] },
+        "z_positive": { "type": "string", "enum": ["right", "left"] }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "text", "scope"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "text": { "type": "string", "minLength": 1 },
+          "scope": { "type": "string", "enum": ["execution", "geometry", "visual"] }
+        }
+      }
+    },
+    "ops": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["no", "name", "kind", "actions"],
+        "additionalProperties": false,
+        "properties": {
+          "no": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "enum": ["removal", "neutral", "quasi_removal"] },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["type", "source"],
+              "additionalProperties": false,
+              "properties": {
+                "type": { "type": "string",
+                          "enum": ["turn_outer", "face_end", "drill", "bore",
+                                   "groove_inner", "chamfer_outer", "chamfer_inner",
+                                   "radial_hole"] },
+                "source": { "type": "string",
+                            "enum": ["text", "derived", "assumption", "pending"] },
+                "note": { "type": "string" },
+                "assumption": { "type": "string", "minLength": 1 },
+                "allow_empty": { "type": "boolean" },
+                "dia": { "type": ["number", "null"], "minimum": 0 },
+                "bore_dia": { "type": ["number", "null"], "minimum": 0 },
+                "width": { "type": ["number", "null"], "minimum": 0 },
+                "c": { "type": ["number", "null"], "minimum": 0 },
+                "depth": { "type": ["number", "null"], "minimum": 0 },
+                "angle_deg": { "type": ["number", "null"] },
+                "start_dia": { "type": ["number", "null"], "minimum": 0 },
+                "z_ref": { "type": "string",
+                           "enum": ["absolute", "left_face", "right_face"] },
+                "from": { "type": ["number", "null"] },
+                "to": { "type": ["number", "null"] },
+                "center_offset": { "type": ["number", "null"] },
+                "at": { "type": ["number", "null"] },
+                "side": { "type": "string", "enum": ["+Z", "-Z"] },
+                "target_length": { "type": ["number", "null"], "minimum": 0 },
+                "through": { "type": "boolean" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
