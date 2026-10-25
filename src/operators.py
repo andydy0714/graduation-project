@@ -289,3 +289,41 @@ def build_tool(action, work):
         raise ValueError('未知动作类型 %r；可用: %s'
                          % (typ, ', '.join(sorted(OPERATORS))))
     return OPERATORS[typ](action, work)
+
+
+# ---------------------------------------------------------------- 自检
+
+def _selftest():
+    """端面车削的三条分支必须都能走到：切除 / 零去除 / 目标大于实体。
+
+    R16：只会通过、不会失败的检查等于没检查。这里要求 NoOp 与 ValueError
+    分别出现——把「见平即可」的合法零去除和「目标比毛坯还长」的真错误分开。
+    """
+    work = gk.cylinder(45, (0, 0, 0), (0, 0, 40))
+
+    def outcome(target):
+        try:
+            tool, _ = face_end({'type': 'face_end', 'side': '+Z',
+                                'target_length': target}, work)
+            return 'tool'
+        except NoOp:
+            return 'NoOp'
+        except ValueError:
+            return 'ValueError'
+
+    cases = [(40.0, 'NoOp'), (45.0, 'ValueError'), (36.0, 'tool')]
+    ok = 0
+    for target, want in cases:
+        got = outcome(target)
+        hit = got == want
+        print('target=%.1f -> %-10s %s' % (target, got, 'PASS' if hit else 'FAIL'))
+        ok += hit
+    print('\n自检 %d 项，通过 %d，失败 %d' % (len(cases), ok, len(cases) - ok))
+    return 0 if ok == len(cases) else 1
+
+
+if __name__ == '__main__':
+    import sys
+    if '--selftest' in sys.argv:
+        raise SystemExit(_selftest())
+    raise SystemExit('用法: operators.py --selftest（需 FreeCAD 的 python.exe）')
