@@ -357,9 +357,10 @@ def main():
     skipped_actions = [
         {'op_no': r['op_no'], 'type': r['action'].get('type'), 'reason': r['reason']}
         for r in summary['skipped']
-    ] + [
+    ]
+    failed_actions = [
         {'op_no': r['op_no'], 'type': r['action'].get('type'),
-         'reason': '执行失败：%s' % r.get('error')}
+         'error': r.get('error')}
         for r in summary['failed']
     ]
     applied_assumptions = [
@@ -368,7 +369,7 @@ def main():
     ]
     if not all_geometric_ok:
         verdict = 'mismatch'
-    elif skipped_actions:
+    elif skipped_actions or failed_actions:
         verdict = 'incomplete'
     elif applied_assumptions:
         verdict = 'exact_with_assumptions'
@@ -388,11 +389,7 @@ def main():
         'all_geometric_ok': all_geometric_ok,
         'applied_assumptions': applied_assumptions,
         'skipped_actions': skipped_actions,
-        'failed_actions': [
-            {'op_no': r['op_no'], 'type': r['action'].get('type'),
-             'error': r.get('error')}
-            for r in summary['failed']
-        ],
+        'failed_actions': failed_actions,
         'report': report,
     }
     with open(os.path.join(out_dir, 'verify.json'), 'w',

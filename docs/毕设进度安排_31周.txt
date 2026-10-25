@@ -98,6 +98,8 @@ W3  10-19 ~ 10-25  几何查询工具集 + 智能体骨架（W6 的骨架部分�
   · 本周剩余（若做不完，顺延到 10-26 上午；W4 手工基线从 10-26 下午开始）：
     在 geo_probe.py 基础上补齐 get_volume、get_min_wall、feature_exist、
     get_axis / get_faces，统一 JSON 入参与返回，错误给可读原因；对 3 件工件人工核对。
+  · 10-25 调整：按指导教师意见「先出中间 STEP 自己看」，本周先完成 operations 层与
+    重演引擎（原 W5/W10/W11 核心），上述几何工具顺延，详见文末 10-25 记录。
   · 产出：agent/minimal_loop.py、agent/geo_probe.py（已出）+ 扩展后的几何工具 +
     工具说明 + 3 件核对记录。
   · 汇报：框架跑通（附铜套 plan 与运行日志）；几何工具覆盖到哪一步；剩余工具清单。
@@ -359,3 +361,63 @@ W31  05-03 ~ 05-09  结题答辩
   ④ 自动重试、token/费用记录未做（W6）。
 · 对后续计划的影响：W6 从「搭骨架」变为「回归与判分」，空出的时间投入 W10–W14
   的材料去除算子与连续布尔稳健性；中期前的主线仍是「10 件解析 + 重演 + 报告样例」。
+
+====================================================================
+2026-10-25 进度记录（operations 层 + 重演 + 盲解析，W5/W10/W11 核心提前）
+====================================================================
+· 按指导教师意见「先出中间 STEP、自己到 FreeCAD 里看」调整路线：成品 STEP 不再作为
+  解析输入，只作最后比对的对照物。链路改为
+  工艺规程 + 毛坯 → 盲解析 operations.json → 逐工序布尔减 → 中间 STEP → 末态 vs 成品。
+· 新增 5 个文件（均已提交）：
+  src/operations.schema.json —— 可执行层契约：8 类动作，source=text/derived/
+    assumption/pending；数值字段允许 null，但只限 pending（其余动作为 null 由审计报错）。
+  src/operators.py —— 8 个工艺算子：turn_outer / face_end / drill / bore /
+    groove_inner / chamfer_outer / chamfer_inner / radial_hole；只造刀具体，不布尔。
+  src/replay.py —— 重演主循环：从 operations 声明的毛坯出发，逐动作 gk.cut，
+    每道工序写 op_<no>.step，末态写 final.step，并写 oplog.jsonl / summary.json /
+    verify.json；--check 只做静态检查；--apply-geometry / --apply-visual / --apply-all
+    控制假设作用域；--keep-going 为诊断模式（遇错记录后继续）；--strict 几何不一致返回非零。
+  src/ops_audit.py —— 零依赖 JSON 契约审计（结构、工序对齐、文本出处反查），
+    .venv 里的 agent 与 FreeCAD 里的 replay 共用同一份检查，避免两边结论不一。
+  exp/operations/铜套_TongTao.operations.json —— 铜套 8 道工序的参照 operations，
+    只作测试 oracle，不进提示词。
+· 来源与作用域口径（写进 schema 与重演）：
+  text 原文直给 / derived 由原文几个数推出 / assumption 规则或常识补的 / pending 缺值不猜；
+  assumption 的 scope 分 execution（默认执行）、geometry（需 --apply-geometry）、
+  visual（需 --apply-visual）。动作即使 source=derived，只要引用了 assumption，
+  其 scope 仍必须先放行——防止用 derived 绕过开关。
+· 坐标与比对口径：z_ref 用端面相对坐标（left_face / right_face / absolute），
+  重演每步按当前实体算端面；末态与成品按包围盒 X/Y 中心与 ZMin 对齐后比体积、
+  包围盒、若干截面、圆柱 / 平面 / 圆锥特征（阈值 0.1mm）。写 STEP 后再读回，
+  后续工序从读回实体继续，保证磁盘上的中间 STEP 与内存是同一 B-Rep。
+· 铜套精确重演（参照 operations，--apply-all）：体积 6303.930 mm3，体积差 -0.000，
+  包围盒最大差 0.000，截面最大相对差 0.00%，圆柱 5/5、平面 2/2、圆锥 4/4；
+  verdict=incomplete，原因是工序 2 的「粗车端面见平即可」记 pending、按规则不执行。
+· 负对照（证明检查会失败）：
+  默认（只执行 text/derived/execution）：exit 1，体积 +261.999 mm3（4.16%），
+    圆柱 1 对、4 个 ref 未配对，平面 2 对 + 2 个 cand 未配对，圆锥 0 对；
+  只加 --apply-visual：exit 1，体积 +29.521 mm3（0.47%），仅 φ5 油孔未配对，
+    平面 2/2、圆锥 4/4——把 geometry 作用域的假设单独隔出来。
+· 静态自检：geokernel --selftest 15/15；ops_audit --selftest 5/5（5 个变异体分别报错）；
+  replay --check 通过。
+· 盲解析（agent 只注册 read_process_text + probe_blank_geometry，并断言工具轨迹里
+  绝不出现 probe_finished_geometry）共 5 次：
+  run1 把公差中值当建模值、kind 写错；run2/run3 出现非 pending 的 null 来源；
+  run4 收紧「非 pending 不得 null」后 schema 0、契约 0，是唯一可重演的干净样本；
+  run5 把工序 4 拆成 4 与 4-1，工序对齐报 12 个错误（契约拦下，未进入重演）。
+  不把 run5 藏起来：同一提示词下的这种波动本身就是需要报告的结果。
+· run4 重演（--apply-all --keep-going）：verdict=mismatch，体积 +6052.824 mm3（96.02%），
+  包围盒最大差 3.000mm，截面最大相对差 224%，圆柱 0 对、平面 0 对、圆锥 2 对 + 2 个
+  ref 未配对；执行失败 1 个：工序 3 的 turn_outer 在「倒头」后仍用 right_face，
+  刀具体与实体无交（左端 φ45 一直没车掉），后续左端两个倒角也随之缺失，槽中心
+  差 0.5mm。中间模型 out/blind/agent_run4/replay/op_2..op_6.step、final.step 可供查看。
+· 关于「倒头」：kb/术语与省略写法.md 第 21 行已有「调头，后续描述的是另一端」，
+  这次是模型没有执行该规则，不是规则缺失；因此不针对铜套补提示词（会在同一件上过拟合），
+  留到下一件带倒头的工件上再检验。
+· 同步修正 kb 中与盲解析矛盾的两处口径：
+  R8 / R13 的「从成品量取」增加盲解析例外（缺值转 pending，不得反推）；
+  R12 由「取名义值/中值」改为「重演取括号外名义值，公差只进判据」——run1 把
+  φ35(+0.041/+0.025) 建成 φ35.033 正是旧口径引起的。
+· 尚未做：W6 的逐工序判分（对 grade.json）；W3 剩余几何工具（get_volume、
+  get_min_wall、feature_exist、get_axis / get_faces）；自动重试与 token/费用记录；
+  其余 9 件的 operations 与重演。
