@@ -469,8 +469,11 @@ def main():
             extra_errors.append('--replay 只能与 --ops 一起用')
         else:
             replay_dir = os.path.join(out_dir, 'replay')
+            # --keep-going 保证失败处也能留下中间 STEP 供查看，
+            # --strict 让几何不一致仍以非零退出（不能因为「跑完了」就算通过）。
             cmd = [FREECAD_PY, os.path.join(SRC, 'replay.py'), folder,
-                   '--ops', out_path, '--out', replay_dir, '--apply-all']
+                   '--ops', out_path, '--out', replay_dir,
+                   '--apply-all', '--keep-going', '--strict']
             print('\n=== 重演 ===')
             proc = subprocess.run(cmd, capture_output=True, text=True,
                                   encoding='utf-8', errors='replace')
