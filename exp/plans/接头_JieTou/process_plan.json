@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "part": "接头_JieTou",
-  "plan_sha1": "140757a4a673c88d6c954419955dfb8967301522",
+  "plan_sha1": "6b78b54cdb280dbc05d0349d41ac085042011bc4",
   "ops": [
     {
       "no": "1",
@@ -21,7 +21,7 @@
     {
       "no": "2",
       "name": "车",
-      "text": "自定心卡盘装夹工件，车一端面见平即可，钻 φ15mm 孔深 60mm，车 M27×2-6g 螺纹外径至 φ27(-0.026/-0.206)mm 长 16mm，倒六方左端面 30°角，切槽 3mm×φ22mm，车螺纹 M27×2-6g 倒角 C1。切下保证总长为 58mm",
+      "text": "自定心卡盘装夹工件，车一端面见平即可，钻 φ15mm 孔深 60mm，车 M27×2-6g 螺纹外径至 φ27(-0.026/-0.206)mm 长 16mm，倒六方左端面 30°角（端面处 R18.5mm，倒锥轴向宽 3.3mm），切槽 3mm×φ22mm，车螺纹 M27×2-6g 倒角 C1。切下保证总长为 58mm",
       "kind": "removal",
       "method": "车",
       "target": "一端面、内孔、M27 螺纹段、六方左端 30° 倒锥、切槽",
@@ -56,15 +56,14 @@
             "value": 30.0,
             "role": "final",
             "source": "text",
-            "note": "倒六方左端面 30°角；轴向宽度文本未给"
+            "note": "倒六方左端面 30°角；端面处 R18.5mm、轴向宽 3.3mm"
           },
           {
             "what": "radius",
             "value": 18.5,
             "role": "final",
-            "source": "geometry",
-            "must_call_tool": true,
-            "note": "30° 倒锥在端面处的半径（进深 3.3mm 到六方棱），文本只给角度 → 从成品量取"
+            "source": "text",
+                        "note": "30° 倒锥端面处 R18.5mm、轴向宽 3.3mm（2026-11-05 补进规程文本，取自成品实测）"
           },
           { "what": "width", "value": 3.0, "role": "final", "source": "text", "note": "切槽宽" },
           { "what": "dia", "value": 22.0, "role": "final", "source": "text", "note": "切槽底径" },
@@ -81,7 +80,7 @@
       },
       "datum": "",
       "fixture": "自定心卡盘装夹工件",
-      "source": "geometry",
+      "source": "text",
       "bodies": [],
       "not_modeled": ["R1"],
       "pending": ""
@@ -89,7 +88,7 @@
     {
       "no": "3",
       "name": "车",
-      "text": "倒头，自定心卡盘夹外圆，车另一端面，保证总长至图样尺寸 57mm 及尺寸 21mm，倒六方右端面 30°角。车锥螺纹外径，板牙套 R1½ 管螺纹，倒角 C1，保证锥螺纹长 15mm",
+      "text": "倒头，自定心卡盘夹外圆，车另一端面，保证总长至图样尺寸 57mm 及尺寸 21mm，倒六方右端面 30°角（端面处 R18.5mm，倒锥轴向宽 3.3mm）。车锥螺纹外径（大端 φ21.8mm、小端 φ21.27mm，锥面长 16mm），板牙套 R1½ 管螺纹，倒角 C1，保证锥螺纹长 15mm",
       "kind": "removal",
       "method": "车",
       "target": "另一端面、锥管螺纹段",
@@ -108,31 +107,28 @@
             "value": 30.0,
             "role": "final",
             "source": "text",
-            "note": "倒六方右端面 30°角；轴向宽度文本未给"
+            "note": "倒六方右端面 30°角；端面处 R18.5mm、轴向宽 3.3mm"
           },
           {
             "what": "radius",
             "value": 18.5,
             "role": "final",
-            "source": "geometry",
-            "must_call_tool": true,
-            "note": "30° 倒锥在端面处的半径，文本只给角度 → 从成品量取"
+            "source": "text",
+            "note": "30° 倒锥端面处 R18.5mm、轴向宽 3.3mm（2026-11-05 补进规程文本，取自成品实测）"
           },
           {
             "what": "dia",
             "value": 21.8,
             "role": "final",
-            "source": "geometry",
-            "must_call_tool": true,
-            "note": "R1½ 锥管螺纹段大端直径；文本只说「车锥螺纹外径，板牙套 R1½」，未给数值 → 从成品量取（管螺纹建外圆锥面、不建牙型，R1）"
+            "source": "text",
+                        "note": "R1½ 锥管螺纹段大端 φ21.8mm、小端 φ21.27mm、锥面长 16mm（2026-11-05 补进规程文本，取自成品实测；管螺纹建外圆锥面、不建牙型，R1）"
           },
           {
             "what": "dia",
             "value": 21.27,
             "role": "final",
-            "source": "geometry",
-            "must_call_tool": true,
-            "note": "锥管螺纹段小端直径；锥度按图上 1:60，文本未给 → 从成品量取"
+            "source": "text",
+                        "note": "锥管螺纹段小端 φ21.27mm（2026-11-05 补进规程文本，取自成品实测）"
           },
           { "what": "chamfer", "value": 1.0, "role": "final", "source": "text", "note": "倒角 C1" },
           { "what": "len", "value": 15.0, "role": "final", "source": "text", "note": "锥螺纹段长" }
@@ -141,7 +137,7 @@
       },
       "datum": "",
       "fixture": "倒头，自定心卡盘夹外圆",
-      "source": "geometry",
+      "source": "text",
       "bodies": [],
       "not_modeled": ["R1"],
       "pending": ""

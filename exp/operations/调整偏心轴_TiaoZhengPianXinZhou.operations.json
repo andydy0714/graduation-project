@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "part": "调整偏心轴_TiaoZhengPianXinZhou",
+  "plan_sha1": "31f6fb15de27b0636cf78e644e56f9e37d56f75d",
+  "stock": "毛坯_TiaoZhengPianXinZhou.step",
+  "frame": {
+    "unit": "mm",
+    "axis": "Z",
+    "z_positive": "right"
+  },
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "偏心方向取 +Y（图样只给偏心距 2mm、没给角向）；偏心轴颈端面上的 M4 底孔随偏心轴线，轴线同样偏 +Y 2mm。",
+      "scope": "geometry"
+    },
+    {
+      "id": "A2",
+      "text": "M8 螺纹按约定 1 车成大径 φ8 光圆柱；M4 内螺纹按攻丝前底孔 φ3.3 建（R1）。",
+      "scope": "execution"
+    },
+    {
+      "id": "A3",
+      "text": "毛坯为六方钢 14×34，成品 33 长；工序 3 在右端（M8 端）加工，工序 4 车左端面到总长 33 后再车偏心部分。",
+      "scope": "execution"
+    }
+  ],
+  "ops": [
+    {
+      "no": "1",
+      "name": "下料",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "2",
+      "name": "热处理",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "3",
+      "name": "车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 8.0,
+          "z_ref": "right_face",
+          "from": -8.5,
+          "to": 0.0,
+          "source": "text",
+          "note": "车螺纹外径 φ8（M8 按大径），长 8.5；工件右端为 M8 端"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 6.5,
+          "z_ref": "right_face",
+          "from": -10.5,
+          "to": -8.5,
+          "source": "text",
+          "note": "切槽 2×φ6.5，槽宽 2，紧挨 M8 段"
+        },
+        {
+          "type": "chamfer_outer",
+          "dia": 8.0,
+          "c": 1.0,
+          "z_ref": "right_face",
+          "source": "text",
+          "note": "M8 端倒角 C1"
+        }
+      ]
+    },
+    {
+      "no": "4",
+      "name": "车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "face_end",
+          "side": "-Z",
+          "target_length": 33.0,
+          "source": "text",
+          "note": "车左端面，保证总长 33（毛坯单件 34，切掉 1mm）"
+        },
+        {
+          "type": "turn_eccentric",
+          "dia": 8.0,
+          "offset_y": 2.0,
+          "z_ref": "left_face",
+          "from": 0.0,
+          "to": 17.0,
+          "source": "text",
+          "assumption": "A1",
+          "note": "车偏心部分 φ8，偏心距 2mm，长 17(+0.1/-0.3)；方向取 +Y"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 12.0,
+          "z_ref": "left_face",
+          "from": 17.0,
+          "to": 17.5,
+          "source": "text",
+          "note": "清根 φ12×0.5，位于偏心轴颈与六方段之间"
+        },
+        {
+          "type": "drill",
+          "dia": 3.3,
+          "z_ref": "left_face",
+          "from": 0.0,
+          "to": 12.0,
+          "offset_y": 2.0,
+          "source": "text",
+          "assumption": "A1",
+          "note": "M4 螺纹底孔 φ3.3、深 12，钻在偏心端面上，轴线随偏心轴颈"
+        }
+      ]
+    },
+    {
+      "no": "5",
+      "name": "检验",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "6",
+      "name": "入库",
+      "kind": "neutral",
+      "actions": []
+    }
+  ]
+}

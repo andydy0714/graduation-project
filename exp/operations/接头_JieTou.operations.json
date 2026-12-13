@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "part": "接头_JieTou",
+  "plan_sha1": "87a8b1a76d6b08d7b86b8740fc4190760ca38896",
+  "stock": "毛坯_JieTou.step",
+  "frame": {
+    "unit": "mm",
+    "axis": "Z",
+    "z_positive": "right"
+  },
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "M27×2-6g 按约定 1 车成大径 φ27 光圆柱；R1½ 锥管螺纹按图上的 φ21.8 / φ21.27 外圆锥面建，不车牙（R1）。",
+      "scope": "execution"
+    },
+    {
+      "id": "A2",
+      "text": "六方两端 30° 倒锥的外缘取六方对角圆：端面处按原文 R18.5，内端到对角半径 42/√3 = 24.25（即 φ48.497），倒锥轴向宽 3.3mm。",
+      "scope": "geometry"
+    },
+    {
+      "id": "A3",
+      "text": "六方角向：一侧扁面法向 +X（与键槽同侧约定）；原文未给角向。",
+      "scope": "geometry"
+    }
+  ],
+  "ops": [
+    {
+      "no": "1",
+      "name": "下料",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "2",
+      "name": "车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "drill",
+          "dia": 15.0,
+          "z_ref": "left_face",
+          "from": 0.0,
+          "to": 60.0,
+          "source": "text",
+          "note": "钻 φ15 孔深 60；零件总长 57，实为通孔"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 27.0,
+          "z_ref": "left_face",
+          "from": 0.0,
+          "to": 16.0,
+          "source": "text",
+          "note": "车 M27 螺纹外径 φ27（按大径），长 16"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 22.0,
+          "z_ref": "left_face",
+          "from": 16.0,
+          "to": 19.0,
+          "source": "text",
+          "note": "切槽 3×φ22，紧接螺纹段，槽宽 3"
+        },
+        {
+          "type": "turn_taper",
+          "dia_start": 37.0,
+          "dia_end": 48.4974226,
+          "z_ref": "left_face",
+          "from": 19.0,
+          "to": 22.3,
+          "source": "derived",
+          "assumption": "A2",
+          "note": "倒六方左端面 30°：端面处 R18.5（φ37）→ 六方对角 φ48.497，轴向宽 3.3"
+        },
+        {
+          "type": "chamfer_outer",
+          "dia": 27.0,
+          "c": 1.0,
+          "z_ref": "left_face",
+          "source": "text",
+          "note": "M27 端倒角 C1"
+        },
+        {
+          "type": "face_end",
+          "side": "+Z",
+          "target_length": 58.0,
+          "source": "text",
+          "note": "切下保证总长 58（毛坯已是 58，本刀零去除）"
+        }
+      ]
+    },
+    {
+      "no": "3",
+      "name": "车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "face_end",
+          "side": "+Z",
+          "target_length": 57.0,
+          "source": "text",
+          "note": "倒头车另一端面，保证总长 57（尺寸 21 为六方段长，见工序 4 的铣六方范围）"
+        },
+        {
+          "type": "turn_taper",
+          "dia_start": 37.0,
+          "dia_end": 48.4974226,
+          "z_ref": "right_face",
+          "from": -17.0,
+          "to": -20.3,
+          "source": "derived",
+          "assumption": "A2",
+          "note": "倒六方右端面 30°：端面处 R18.5（φ37）→ 六方对角 φ48.497，轴向宽 3.3"
+        },
+        {
+          "type": "turn_taper",
+          "dia_start": 21.8,
+          "dia_end": 21.27,
+          "z_ref": "right_face",
+          "from": -17.0,
+          "to": -1.0,
+          "source": "text",
+          "note": "车锥螺纹外径：大端 φ21.8（六方侧）→ 小端 φ21.27（自由端），锥面长 16"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 21.27,
+          "z_ref": "right_face",
+          "from": -1.0,
+          "to": 0.0,
+          "source": "text",
+          "note": "锥螺纹段最后 1mm 车到 φ21.27（倒角在这一圈上倒）"
+        },
+        {
+          "type": "chamfer_outer",
+          "dia": 21.27,
+          "c": 1.0,
+          "z_ref": "right_face",
+          "source": "text",
+          "note": "锥螺纹端倒角 C1"
+        }
+      ]
+    },
+    {
+      "no": "4",
+      "name": "铣",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "mill_hex",
+          "across_flats": 42.0,
+          "z_ref": "left_face",
+          "from": 19.0,
+          "to": 40.0,
+          "source": "text",
+          "assumption": "A3",
+          "note": "铣六方 42：段长 21（工序 3 保证尺寸 21），位于 16+3 之后"
+        }
+      ]
+    },
+    {
+      "no": "5",
+      "name": "热处理",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "6",
+      "name": "检验",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "7",
+      "name": "入库",
+      "kind": "neutral",
+      "actions": []
+    }
+  ]
+}

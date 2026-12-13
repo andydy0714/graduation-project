@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "part": "调整偏心轴_TiaoZhengPianXinZhou",
-  "plan_sha1": "fbc8def1e7a319dbe5ef62415aaa4a5f631dcb4e",
+  "plan_sha1": "d42ebc76b6b7c0e5ba1f8e3d254ebdf0ceca7928",
   "ops": [
     {
       "no": "1",
@@ -81,7 +81,7 @@
     {
       "no": "4",
       "name": "车",
-      "text": "用自定心卡盘或单动卡盘，装夹专用车偏心工装，用 M8 螺纹及螺纹端面锁紧定位，车偏心部分 φ8(-0.03/-0.06)mm，车端面，保证总长 33mm 及 17(+0.1/-0.3)mm，φ12mm × 0.5mm、5mm 钻 M4 螺纹底孔 φ3.3mm，深 12mm，攻螺纹 M4，深 8mm",
+      "text": "用自定心卡盘或单动卡盘，装夹专用车偏心工装，用 M8 螺纹及螺纹端面锁紧定位，车偏心部分 φ8(-0.03/-0.06)mm（偏心距 2mm），车端面，保证总长 33mm 及 17(+0.1/-0.3)mm，φ12mm × 0.5mm、5mm 钻 M4 螺纹底孔 φ3.3mm，深 12mm，攻螺纹 M4，深 8mm",
       "kind": "removal",
       "method": "车",
       "target": "偏心轴颈、端面、清根、六方左端台阶、M4 底孔",
@@ -108,9 +108,8 @@
             "what": "pos",
             "value": 2.0,
             "role": "final",
-            "source": "geometry",
-            "must_call_tool": true,
-            "note": "偏心量：文本只说「车偏心部分」未给数值 → 从成品量取（相对 M8 基准轴线偏 2mm）"
+            "source": "text",
+                        "note": "偏心距 2mm（2026-11-05 补进规程文本：车偏心部分 φ8（偏心距 2mm））"
           },
           { "what": "dia", "value": 12.0, "role": "final", "source": "text", "note": "清根直径" },
           { "what": "width", "value": 0.5, "role": "final", "source": "text", "note": "清根宽（六方左端让位台阶）" },
@@ -123,7 +122,7 @@
       },
       "datum": "M8 螺纹及螺纹端面",
       "fixture": "自定心卡盘或单动卡盘，装夹专用车偏心工装，用 M8 螺纹及螺纹端面锁紧定位",
-      "source": "geometry",
+      "source": "text",
       "bodies": [],
       "not_modeled": ["R1"],
       "pending": ""

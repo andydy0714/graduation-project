@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "part": "齿圈_ZhiQuan",
-  "plan_sha1": "c5d5eb29e0b71ba658fe3f1a3c19c79d610aee5b",
+  "plan_sha1": "1f43443583391001e29deaf46f73dfff3598aeeb",
   "ops": [
     {
       "no": "1",
@@ -18,7 +18,9 @@
       "fixture": "",
       "source": "text",
       "bodies": [],
-      "not_modeled": ["R5"],
+      "not_modeled": [
+        "R5"
+      ],
       "pending": ""
     },
     {
@@ -28,12 +30,17 @@
       "kind": "neutral",
       "method": "清砂",
       "target": "",
-      "size": { "items": [], "note": "" },
+      "size": {
+        "items": [],
+        "note": ""
+      },
       "datum": "",
       "fixture": "",
       "source": "text",
       "bodies": [],
-      "not_modeled": ["R5"],
+      "not_modeled": [
+        "R5"
+      ],
       "pending": ""
     },
     {
@@ -43,7 +50,10 @@
       "kind": "neutral",
       "method": "热处理",
       "target": "",
-      "size": { "items": [], "note": "" },
+      "size": {
+        "items": [],
+        "note": ""
+      },
       "datum": "",
       "fixture": "",
       "source": "text",
@@ -63,7 +73,10 @@
           {
             "what": "dia",
             "value": 545.0,
-            "tol": [-1.0, 1.0],
+            "tol": [
+              -1.0,
+              1.0
+            ],
             "role": "intermediate",
             "source": "text",
             "note": "粗车内孔尺寸，带 ±1 的自由公差；成品为 φ550（R10）"
@@ -90,7 +103,10 @@
           {
             "what": "dia",
             "value": 620.0,
-            "tol": [-1.0, 1.0],
+            "tol": [
+              -1.0,
+              1.0
+            ],
             "role": "intermediate",
             "source": "text",
             "note": "粗车外圆尺寸；成品为 φ615"
@@ -124,7 +140,10 @@
           {
             "what": "dia",
             "value": 550.0,
-            "tol": [-0.2, 0.0],
+            "tol": [
+              -0.2,
+              0.0
+            ],
             "role": "final",
             "source": "text",
             "note": "内孔图样尺寸"
@@ -136,7 +155,13 @@
             "source": "text",
             "note": "总厚 42.5；工序 7 倒头车至 40±0.2（R10）"
           },
-          { "what": "chamfer", "value": 1.0, "role": "final", "source": "text", "note": "倒内角 C1，文本给了 C 值" }
+          {
+            "what": "chamfer",
+            "value": 1.0,
+            "role": "final",
+            "source": "text",
+            "note": "倒内角 C1，文本给了 C 值"
+          }
         ],
         "note": ""
       },
@@ -150,7 +175,7 @@
     {
       "no": "7",
       "name": "精车",
-      "text": "倒头，以 φ550(0/-0.2)mm 及一端面定位装夹工件，精车外圆至图样尺寸 φ615(0/-0.2)mm，车端面，保证厚度尺寸 40±0.2mm，各部倒角 C1",
+      "text": "倒头，以 φ550(0/-0.2)mm 及一端面定位装夹工件，精车外圆至图样尺寸 φ615(0/-0.2)mm，车端面，保证厚度尺寸 40±0.2mm，各部倒角：左端外圆 C2（图样标注），其余未注 C1",
       "kind": "removal",
       "method": "精车",
       "target": "外圆、端面",
@@ -159,7 +184,10 @@
           {
             "what": "dia",
             "value": 615.0,
-            "tol": [-0.2, 0.0],
+            "tol": [
+              -0.2,
+              0.0
+            ],
             "role": "final",
             "source": "text",
             "note": "外圆图样尺寸"
@@ -167,26 +195,34 @@
           {
             "what": "len",
             "value": 40.0,
-            "tol": [-0.2, 0.2],
+            "tol": [
+              -0.2,
+              0.2
+            ],
             "role": "final",
             "source": "text",
             "note": "厚度终值"
           },
-          { "what": "chamfer", "value": 1.0, "role": "final", "source": "text", "note": "「各部倒角 C1」，文本给了 C 值" },
           {
             "what": "chamfer",
             "value": 2.0,
             "role": "final",
-            "source": "geometry",
-            "must_call_tool": true,
-            "note": "成品一端外圆为 C2（图 4-48 标注），本数据集文本未体现 → 从成品量取（§三第 4 级）"
+            "source": "text",
+            "note": "左端外圆 C2，图样标注，文本已写明"
+          },
+          {
+            "what": "chamfer",
+            "value": 1.0,
+            "role": "final",
+            "source": "text",
+            "note": "其余未注倒角 C1"
           }
         ],
         "note": ""
       },
       "datum": "φ550 内孔及一端面",
       "fixture": "倒头，以 φ550(0/-0.2)mm 及一端面定位装夹",
-      "source": "geometry",
+      "source": "text",
       "bodies": [],
       "not_modeled": [],
       "pending": ""
@@ -198,7 +234,10 @@
       "kind": "neutral",
       "method": "检验",
       "target": "",
-      "size": { "items": [], "note": "" },
+      "size": {
+        "items": [],
+        "note": ""
+      },
       "datum": "",
       "fixture": "",
       "source": "text",
@@ -209,19 +248,48 @@
     {
       "no": "9",
       "name": "滚齿",
-      "text": "以 φ550(0/-0.2)mm 内孔及一端面定位装夹工件，滚齿（m=5，z=121）",
-      "kind": "neutral",
+      "text": "以 φ550(0/-0.2)mm 内孔及一端面定位装夹工件，滚齿（m=5，z=121，α=20°，齿顶圆 φ615，齿根圆 φ592.5）",
+      "kind": "removal",
       "method": "滚齿",
-      "target": "",
+      "target": "齿廓（渐开线直齿）",
       "size": {
-        "items": [],
-        "note": "m=5、z=121 → 齿顶圆 d_a = 5×(121+2) = 615，与成品外圆一致；滚齿只切齿廓，齿廓按 R2 不建，模型几何不变 → 记 neutral"
+        "items": [
+          {
+            "what": "dia",
+            "value": 615.0,
+            "role": "final",
+            "source": "text",
+            "note": "齿顶圆；齿坯已于工序 7 精车到 φ615(0/-0.2)"
+          },
+          {
+            "what": "dia",
+            "value": 592.5,
+            "role": "final",
+            "source": "text",
+            "note": "齿根圆"
+          },
+          {
+            "what": "angle",
+            "value": 20.0,
+            "role": "final",
+            "source": "text",
+            "note": "压力角 α"
+          },
+          {
+            "what": "len",
+            "value": 40.0,
+            "role": "final",
+            "source": "text",
+            "note": "齿宽 = 工序 7 保证的厚度 40；端部倒角不缩短齿宽（R2）"
+          }
+        ],
+        "note": "m=5、z=121；齿顶圆 m(z+2)=615 与文本给的 φ615 一致；R2：参数齐全，本序用 hob_gear 建齿廓，不再记 neutral"
       },
-      "datum": "",
-      "fixture": "",
+      "datum": "φ550(0/-0.2)mm 内孔及一端面",
+      "fixture": "以 φ550(0/-0.2)mm 内孔及一端面定位装夹",
       "source": "text",
       "bodies": [],
-      "not_modeled": ["R2"],
+      "not_modeled": [],
       "pending": ""
     },
     {
@@ -231,12 +299,17 @@
       "kind": "neutral",
       "method": "钳工",
       "target": "",
-      "size": { "items": [], "note": "去毛刺、尖角倒钝属微去除，几何上不建" },
+      "size": {
+        "items": [],
+        "note": "去毛刺、尖角倒钝属微去除，几何上不建"
+      },
       "datum": "",
       "fixture": "",
       "source": "text",
       "bodies": [],
-      "not_modeled": ["R4"],
+      "not_modeled": [
+        "R4"
+      ],
       "pending": ""
     },
     {
@@ -246,7 +319,10 @@
       "kind": "neutral",
       "method": "检验",
       "target": "",
-      "size": { "items": [], "note": "" },
+      "size": {
+        "items": [],
+        "note": ""
+      },
       "datum": "",
       "fixture": "",
       "source": "text",
@@ -261,7 +337,10 @@
       "kind": "neutral",
       "method": "入库",
       "target": "",
-      "size": { "items": [], "note": "" },
+      "size": {
+        "items": [],
+        "note": ""
+      },
       "datum": "",
       "fixture": "",
       "source": "text",

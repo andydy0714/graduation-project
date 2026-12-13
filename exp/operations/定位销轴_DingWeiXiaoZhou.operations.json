@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0",
+  "part": "定位销轴_DingWeiXiaoZhou",
+  "plan_sha1": "ac6adc0c8e9467e9700c1882acf6110d790ae151",
+  "stock": "毛坯_DingWeiXiaoZhou.step",
+  "frame": {
+    "unit": "mm",
+    "axis": "Z",
+    "z_positive": "right"
+  },
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "工序 4/5 的中心孔 A2 只作定位，几何上不体现（R3）。",
+      "scope": "execution"
+    }
+  ],
+  "ops": [
+    {
+      "no": "1",
+      "name": "下料",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "2",
+      "name": "粗车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 24.0,
+          "z_ref": "left_face",
+          "from": 0.0,
+          "to": 8.0,
+          "source": "text",
+          "note": "夹毛坯右端，粗车左端外圆至 φ24，长 8"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 33.0,
+          "z_ref": "left_face",
+          "from": 8.0,
+          "to": 17.0,
+          "source": "text",
+          "note": "继续车外圆至 φ33，长 9（接着 φ24 段）"
+        }
+      ]
+    },
+    {
+      "no": "3",
+      "name": "粗车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "face_end",
+          "side": "+Z",
+          "target_length": 32.0,
+          "source": "text",
+          "note": "倒头夹 φ24 端，车右端面保证总长 32"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 21.0,
+          "z_ref": "left_face",
+          "from": 17.0,
+          "to": 32.0,
+          "source": "text",
+          "note": "车右端剩余外圆至 φ21"
+        }
+      ]
+    },
+    {
+      "no": "4",
+      "name": "精车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 20.0,
+          "z_ref": "left_face",
+          "from": 0.0,
+          "to": 10.0,
+          "source": "text",
+          "note": "以 φ21 端定位夹紧，车左端 φ24 段至 φ20，长 10"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 18.0,
+          "z_ref": "left_face",
+          "from": 10.0,
+          "to": 12.0,
+          "source": "text",
+          "note": "车退刀槽 φ18×2，位于 φ20 与 φ30 之间的台肩"
+        },
+        {
+          "type": "face_end",
+          "side": "-Z",
+          "target_length": 32.0,
+          "source": "text",
+          "allow_empty": true,
+          "note": "车左端面保 φ20 段总长 10；总长 32 已到，本刀不改变几何"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 30.0,
+          "z_ref": "left_face",
+          "from": 12.0,
+          "to": 17.0,
+          "source": "text",
+          "note": "将 φ33 段车至图样尺寸 φ30"
+        },
+        {
+          "type": "chamfer_outer",
+          "dia": 20.0,
+          "c": 1.0,
+          "z_ref": "left_face",
+          "source": "text",
+          "note": "φ20 外圆端部倒角 C1（原文工序 4）"
+        }
+      ]
+    },
+    {
+      "no": "5",
+      "name": "精车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "face_end",
+          "side": "+Z",
+          "target_length": 30.0,
+          "source": "text",
+          "note": "以 φ20 端定位夹紧，车右端面保证总长 30"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 18.0,
+          "z_ref": "left_face",
+          "from": 17.0,
+          "to": 30.0,
+          "source": "text",
+          "note": "车右端外圆至 φ18"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 16.0,
+          "z_ref": "left_face",
+          "from": 17.0,
+          "to": 19.0,
+          "source": "text",
+          "note": "切退刀槽 φ16×2"
+        },
+        {
+          "type": "turn_taper",
+          "dia_start": 18.0,
+          "dia_end": 15.0,
+          "z_ref": "left_face",
+          "from": 25.0,
+          "to": 28.5,
+          "source": "derived",
+          "note": "小头锥面 φ18→φ15：总长 30、φ15 平头 1.5、锥面长 3.5 → 锥面 25..28.5"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 15.0,
+          "z_ref": "left_face",
+          "from": 28.5,
+          "to": 30.0,
+          "source": "derived",
+          "note": "φ15 平头 28.5..30：总长 30 减平头长 1.5（文本「φ15mm 平头长 1.5mm」）"
+        }
+      ]
+    },
+    {
+      "no": "6",
+      "name": "热处理",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "7",
+      "name": "磨",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "face_end",
+          "side": "+Z",
+          "target_length": 30.0,
+          "source": "text",
+          "allow_empty": true,
+          "note": "磨两端面保证垂直度；名义总长 30 已到，本刀不改变几何"
+        }
+      ]
+    },
+    {
+      "no": "8",
+      "name": "检验",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "9",
+      "name": "入库",
+      "kind": "neutral",
+      "actions": []
+    }
+  ]
+}

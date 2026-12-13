@@ -8,7 +8,8 @@
 
 统一约定（三处）：
   1. 螺纹不建牙型 —— 按大径车成光圆柱，即攻丝/车螺纹之前的形状；
-  2. 齿轮做齿坯 —— 只到齿形加工前的外圆/端面，不做齿廓；
+  2. 齿轮按图样建齿廓 —— 齿圈（4.3.5）图 4-48 给了 m=5、z=121、α=20°、
+     齿顶圆 φ615、齿根圆 φ592.5，按渐开线直齿建模；
   3. 回转体上的局部特征照做 —— 键槽、退刀槽、锥面、均布孔等，只要图样给了尺寸就精确建出。
 
 建模方法：车削件是回转体，把母线（半径, Z）绕 Z 轴旋 360° 即得精确 B-Rep；
@@ -25,6 +26,8 @@ sys.path.insert(0, r'D:\FreeCAD 1.1\lib')
 import FreeCAD
 import Part
 from FreeCAD import Vector
+
+import geokernel as gk
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # 工程根（src 的上一级）
 DATA = os.path.join(ROOT, 'data')                                    # 工件统一输出到 data/
@@ -299,12 +302,62 @@ def arc_points(r_c, z_c, radius, t0_deg, t1_deg, n=32):
     return out
 
 
+def spur_gear(m, z, alpha_deg, tip_dia, root_dia, length, bore_dia,
+              c_tip=(0.0, 0.0), c_bore=(0.0, 0.0)):
+    """直齿外齿轮（渐开线齿廓）：齿顶/齿根为精确圆弧，齿廓用 BSpline。
+
+    c_tip / c_bore 为 (z=0 端, z=length 端) 的倒角，0 表示不倒。
+    返回 (实体, 理论体积)；理论体积已扣除倒角实际切掉的体积。
+    """
+    r_tip, r_root = tip_dia / 2.0, root_dia / 2.0
+    r_bore = bore_dia / 2.0
+    # 端面齿廓与重演算子 hob_gear 共用 geokernel.gear_face，保证「成品怎么建的」
+    # 与「重演怎么切的」是同一条渐开线公式，不会两处各写一份而悄悄分叉。
+    face = gk.gear_face(m, z, alpha_deg, tip_dia, root_dia)
+    solid = face.extrude(Vector(0, 0, length))
+    solid = solid.cut(Part.makeCylinder(r_bore, length))
+    v_theory = face.Area * length - math.pi * r_bore ** 2 * length
+
+    def apply_chamfer(shape, r0, r1, z0, height, outer):
+        """切掉一段圆锥倒角，返回 (实体, 实切体积)。
+        (r0, r1) 是倒角面在 z0、z0+height 处的半径。outer=True 切外圆棱
+        （r 大于倒角面的一侧），outer=False 切内孔棱（r 小于倒角面、大于孔径的一侧）。"""
+        cone = Part.makeCone(r0, r1, height, Vector(0, 0, z0))
+        if outer:
+            cutter = Part.makeCylinder(max(r0, r1) + 5.0, height,
+                                       Vector(0, 0, z0)).cut(cone)
+        else:
+            cutter = cone.cut(Part.makeCylinder(min(r0, r1), height,
+                                                Vector(0, 0, z0)))
+        v = cutter.common(shape).Volume
+        return shape.cut(cutter), v
+
+    for c, at_start in ((c_tip[0], True), (c_tip[1], False)):
+        if c > 0:
+            if at_start:
+                solid, v = apply_chamfer(solid, r_tip - c, r_tip, 0.0, c, True)
+            else:
+                solid, v = apply_chamfer(solid, r_tip, r_tip - c,
+                                         length - c, c, True)
+            v_theory -= v
+    for c, at_start in ((c_bore[0], True), (c_bore[1], False)):
+        if c > 0:
+            if at_start:
+                solid, v = apply_chamfer(solid, r_bore + c, r_bore, 0.0, c,
+                                         False)
+            else:
+                solid, v = apply_chamfer(solid, r_bore, r_bore + c,
+                                         length - c, c, False)
+            v_theory -= v
+    return solid, v_theory
+
+
 def report(tag, shape):
-    bb = shape.BoundBox
+    """打印读回实体的体检结果（包围盒用紧包围盒，见 gk.bbox_tuple）。"""
+    d = gk.describe(shape)
+    sx, sy, sz = d['size']
     print('%-4s faces=%-3d vol=%-12.3f bbox %.2f x %.2f x %.2f  valid=%s'
-          % (tag, len(shape.Faces), shape.Volume,
-             bb.XLength, bb.YLength, bb.ZLength, shape.isValid()))
-    return bb
+          % (tag, d['faces'], d['volume'], sx, sy, sz, d['valid']))
 
 
 def emit(out_dir, pinyin, blank, part, v_theory=None, notes=()):
@@ -331,10 +384,9 @@ def emit(out_dir, pinyin, blank, part, v_theory=None, notes=()):
         print('     写出 %s (%d bytes)' % (p, os.path.getsize(p)))
 
     a, b = back['毛坯'], back['成品']
-    ba, bb_ = a.BoundBox, b.BoundBox
-    inside = (bb_.XMin >= ba.XMin - 1e-6 and bb_.XMax <= ba.XMax + 1e-6
-              and bb_.YMin >= ba.YMin - 1e-6 and bb_.YMax <= ba.YMax + 1e-6
-              and bb_.ZMin >= ba.ZMin - 1e-6 and bb_.ZMax <= ba.ZMax + 1e-6)
+    ba, bb_ = gk.bbox_tuple(a), gk.bbox_tuple(b)
+    inside = all(bb_[k] >= ba[k] - 1e-6 for k in range(3)) and \
+        all(bb_[k] <= ba[k] + 1e-6 for k in range(3, 6))
     print('成品落在毛坯内: %s' % inside)
     rest = a.cut(b)
     removed = a.Volume - rest.Volume
@@ -450,29 +502,28 @@ def build_shuchuzhou():
 def build_zhiqquan():
     """图 4-48 / 表 4-34，齿圈，ZG310—570，铸件。
 
-    成品是一个薄壁环（齿坯，不做齿形）：
-      外圆 φ615(-0.2/0)，内孔 φ550(-0.2/0)，厚 40 ±0.2
+    成品是直齿外齿轮（图 4-48 齿轮基本参数）：
+      m=5，z=121，α=20°；齿顶圆 φ615(-0.2/0)，齿根圆 φ592.5，
+      分度圆 φ605±0.10（= m·z，参考尺寸），厚 40±0.2，内孔 φ550(-0.2/0)
       图 4-48 上外圆一端标 C2，其余按技术要求 2「未注倒角 C1」
-      φ592.5（齿根圆 = 605 - 2.5×5）、φ605±0.10（分度圆）是参考尺寸，不构成实体
     毛坯：原书只写「铸」，未给铸件毛坯尺寸，故按表 4-34 工序 4/5 的粗车尺寸取
       （粗车内孔至 φ545±1、粗车外圆至 φ620±1、保证厚度 45mm）。
     """
-    OUT_D, BORE_D, L = 615.0, 550.0, 40.0
-    C_OUT = (2.0, 1.0)          # z=0 端图上标 C2，另一端按未注倒角 C1
-    C_IN = (1.0, 1.0)
+    TIP_D, ROOT_D, BORE_D, L = 615.0, 592.5, 550.0, 40.0
+    C_TIP = (2.0, 1.0)          # z=0 端图上标 C2，另一端按未注倒角 C1
+    C_BORE = (1.0, 1.0)
 
-    part = ring(OUT_D, BORE_D, L, c_out=C_OUT, c_in=C_IN)
+    part, v_theory = spur_gear(5.0, 121, 20.0, TIP_D, ROOT_D, L, BORE_D,
+                               c_tip=C_TIP, c_bore=C_BORE)
     blank = ring(620.0, 545.0, 45.0, z0=-2.5)     # 与成品两端对称留量
-
-    v_theory = (math.pi * ((OUT_D / 2.0) ** 2 - (BORE_D / 2.0) ** 2) * L
-                - ring_chamfer_loss(OUT_D, BORE_D, C_OUT, C_IN))
 
     emit('齿圈_ZhiQuan', 'ZhiQuan', blank, part, v_theory=v_theory,
          notes=(
-             'm=5 z=121：齿顶圆 d_a = 5×(121+2) = 615，与图样外圆一致；'
-             '齿根圆 592.5、分度圆 605 是参考尺寸',
+             'm=5 z=121 α=20°：齿顶圆 5×(121+2)=615，齿根圆 605-2.5×5=592.5，'
+             '分度圆 605 为参考尺寸',
+             '齿廓为渐开线（每条齿廓 10 点 BSpline），齿顶/齿根为精确圆弧',
+             '齿顶与内孔两端倒角按图样 C2（z=0 端）/ C1（其余）建出',
              '毛坯未在书上给出铸件尺寸，按工序 4/5 粗车后的 φ620/φ545×45 取值',
-             '只做齿坯，未做齿廓（约定 2）',
          ))
 
 
@@ -817,14 +868,43 @@ def build_faluosuan():
     z_cs = Z_END - (R_CS - R_HOLE) / math.tan(math.radians(CS_HALF))
     t_hit = math.degrees(math.acos((R_TH - (R_LAND - RF)) / RF))   # 36.87°
 
-    profile = [(0.0, 0.0), (R_TH - C, 0.0), (R_TH, C), (R_TH, Z_A)]
-    profile += arc_points(R_LAND - RF, Z_A, RF, -t_hit, 0.0)       # 10 -> 11
+    z_straight = Z_B - RF * math.sin(math.radians(t_hit))   # φ20 直段终点 58
+    z_straight2 = Z_C + RF * math.sin(math.radians(t_hit))  # φ20 直段起点 74
+
+    def arc_mid(rc, zc, t_deg):
+        t = math.radians(t_deg)
+        return (rc + RF * math.cos(t), zc + RF * math.sin(t))
+
+    # 两处 R5 过渡用真圆弧（回转后是圆环面），不用折线近似：图上标的就是 R5，
+    # 折线会在 R 面上留下几十个 0.5° 的小锥面，逐面比对必然对不上，也没法
+    # 区分「R 抄错了」和「只是离散得糙」。母线点列（抽样）只用来算理论体积。
+    segs = [
+        ('line', (0.0, 0.0), (R_TH - C, 0.0)),
+        ('line', (R_TH - C, 0.0), (R_TH, C)),
+        ('line', (R_TH, C), (R_TH, z_straight)),
+        ('arc', (R_TH, z_straight),
+         arc_mid(R_LAND - RF, Z_B, -t_hit / 2.0), (R_LAND, Z_B)),
+        ('line', (R_LAND, Z_B), (R_LAND, Z_C)),
+        ('arc', (R_LAND, Z_C),
+         arc_mid(R_LAND - RF, Z_C, t_hit / 2.0), (R_TH, z_straight2)),
+        ('line', (R_TH, z_straight2), (R_TH, Z_END - C)),
+        ('line', (R_TH, Z_END - C), (R_TH - C, Z_END)),
+        ('line', (R_TH - C, Z_END), (R_CS, Z_END)),
+        ('line', (R_CS, Z_END), (R_HOLE, z_cs)),
+        ('line', (R_HOLE, z_cs), (R_HOLE, z_hole)),
+        ('line', (R_HOLE, z_hole), (0.0, z_hole)),
+        ('line', (0.0, z_hole), (0.0, 0.0)),
+    ]
+    part = gk.revolve_segments(segs)
+
+    # 理论体积用加密的折线母线段，与上面的真圆弧造型是两条独立路径。
+    profile = [(0.0, 0.0), (R_TH - C, 0.0), (R_TH, C), (R_TH, z_straight)]
+    profile += arc_points(R_LAND - RF, Z_B, RF, -t_hit, 0.0, n=64)
     profile += [(R_LAND, Z_C)]
-    profile += arc_points(R_LAND - RF, Z_C, RF, 0.0, t_hit)        # 11 -> 10
-    profile += [(R_TH, Z_END - C), (R_TH - C, Z_END),
+    profile += arc_points(R_LAND - RF, Z_C, RF, 0.0, t_hit, n=64)
+    profile += [(R_TH, z_straight2), (R_TH, Z_END - C), (R_TH - C, Z_END),
                 (R_CS, Z_END), (R_HOLE, z_cs), (R_HOLE, z_hole),
                 (0.0, z_hole), (0.0, 0.0)]
-    part = revolve(profile)
 
     blank = make_cylinder_blank(24.0, Z_END + 1.0, Z_END)
     v_theory = profile_volume(profile)

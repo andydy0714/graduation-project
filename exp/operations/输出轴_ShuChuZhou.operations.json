@@ -1,0 +1,321 @@
+{
+  "schema_version": "1.0",
+  "part": "输出轴_ShuChuZhou",
+  "plan_sha1": "d1cfebafd6ea18aa5ac6b59f5b808bb8ffec5c36",
+  "stock": "毛坯_ShuChuZhou.step",
+  "frame": {
+    "unit": "mm",
+    "axis": "Z",
+    "z_positive": "right"
+  },
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "两端中心孔 B2.5 不建：成品 STEP 同样未建（GB/T 145 标准孔，体积占比 <0.05%，不影响外形）。",
+      "scope": "execution"
+    },
+    {
+      "id": "A2",
+      "text": "磨削余量 0.8mm 按直径留：精车到 φ60.8 / φ54.4+0.8=φ55.2 / φ80.8，磨后到图样尺寸。",
+      "scope": "execution"
+    },
+    {
+      "id": "A3",
+      "text": "粗车精加工余量 3mm 按图样直径加：φ60→φ63、φ70→φ73、φ80→φ83；φ88 段见圆，直接车到 φ88。",
+      "scope": "execution"
+    },
+    {
+      "id": "A4",
+      "text": "两处键槽均为 +X 侧 A 型圆头平键槽（与成品模型约定一致）；角向原文未给。",
+      "scope": "geometry"
+    }
+  ],
+  "ops": [
+    {
+      "no": "1",
+      "name": "下料",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "2",
+      "name": "热处理",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "3",
+      "name": "车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 88.0,
+          "z_ref": "right_face",
+          "from": -143.0,
+          "to": 0.0,
+          "source": "text",
+          "note": "φ88 见圆即可：车到 φ88，覆盖 φ88 段及其右侧全部余量（自右端面 143 起）"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 83.0,
+          "z_ref": "right_face",
+          "from": -133.0,
+          "to": 0.0,
+          "source": "derived",
+          "assumption": "A3",
+          "note": "粗车 φ80 段：留 3mm -> φ83，自右端面 133 起"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 73.0,
+          "z_ref": "right_face",
+          "from": -55.0,
+          "to": 0.0,
+          "source": "derived",
+          "assumption": "A3",
+          "note": "粗车右侧 φ70 段（长 20）：留 3mm -> φ73，自右端面 55 起"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 63.0,
+          "z_ref": "right_face",
+          "from": -35.0,
+          "to": 0.0,
+          "source": "derived",
+          "assumption": "A3",
+          "note": "粗车右端 φ60 段（长 35）：留 3mm -> φ63，自右端面 35 起"
+        }
+      ]
+    },
+    {
+      "no": "4",
+      "name": "车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "face_end",
+          "side": "-Z",
+          "target_length": 380.0,
+          "source": "text",
+          "note": "倒头车左端面，保证总长 380（毛坯 400，右端为总长基准，左端切 10）"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 85.0,
+          "z_ref": "left_face",
+          "from": 0.0,
+          "to": 237.0,
+          "source": "text",
+          "note": "粗车左端外圆（自左端面起 237mm 以内）至 φ85，与工序 3 相接"
+        }
+      ]
+    },
+    {
+      "no": "5",
+      "name": "精车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 60.8,
+          "z_ref": "right_face",
+          "from": -35.0,
+          "to": 0.0,
+          "source": "derived",
+          "assumption": "A2",
+          "note": "精车右端 φ60×35，留磨 0.8 -> φ60.8"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 70.0,
+          "z_ref": "right_face",
+          "from": -55.0,
+          "to": -35.0,
+          "source": "text",
+          "note": "精车 φ70×20，按图样直接车出"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 80.8,
+          "z_ref": "right_face",
+          "from": -133.0,
+          "to": -55.0,
+          "source": "derived",
+          "assumption": "A2",
+          "note": "精车 φ80×78，留磨 0.8 -> φ80.8（到 φ88 段为止）"
+        },
+        {
+          "type": "chamfer_outer",
+          "dia": 60.8,
+          "c": 2.0,
+          "z_ref": "right_face",
+          "source": "derived",
+          "note": "右端 φ60 外圆端部倒角 C2（在留磨尺寸上倒，工序 7 磨后重倒）",
+          "assumption": "A2"
+        }
+      ]
+    },
+    {
+      "no": "6",
+      "name": "精车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 55.2,
+          "z_ref": "left_face",
+          "from": 0.0,
+          "to": 85.0,
+          "source": "derived",
+          "assumption": "A2",
+          "note": "精车左端 φ54.4×85，留磨 0.8 -> φ55.2"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 60.8,
+          "z_ref": "left_face",
+          "from": 85.0,
+          "to": 162.0,
+          "source": "derived",
+          "assumption": "A2",
+          "note": "精车左侧 φ60×77，留磨 0.8 -> φ60.8"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 70.0,
+          "z_ref": "left_face",
+          "from": 162.0,
+          "to": 237.0,
+          "source": "text",
+          "note": "精车左侧 φ70×75，按图样直接车出（162=85+77，237=该段末端）"
+        },
+        {
+          "type": "chamfer_outer",
+          "dia": 55.2,
+          "c": 2.0,
+          "z_ref": "left_face",
+          "source": "derived",
+          "note": "φ54.4 外圆端部倒角 C2（在留磨尺寸上倒，工序 8 磨后重倒）",
+          "assumption": "A2"
+        }
+      ]
+    },
+    {
+      "no": "7",
+      "name": "磨",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 60.0,
+          "z_ref": "left_face",
+          "from": 85.0,
+          "to": 162.0,
+          "source": "text",
+          "note": "磨左侧 φ60×77 至图样尺寸"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 80.0,
+          "z_ref": "right_face",
+          "from": -133.0,
+          "to": -55.0,
+          "source": "text",
+          "note": "磨 φ80×78 至图样尺寸"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 60.0,
+          "z_ref": "right_face",
+          "from": -35.0,
+          "to": 0.0,
+          "source": "text",
+          "note": "磨右端 φ60×35 至图样尺寸（磨掉工序 5 的 C2 锥面）"
+        },
+        {
+          "type": "chamfer_outer",
+          "dia": 60.0,
+          "c": 2.0,
+          "z_ref": "right_face",
+          "source": "text",
+          "note": "磨后按图样重倒右端 C2"
+        }
+      ]
+    },
+    {
+      "no": "8",
+      "name": "磨",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 54.4,
+          "z_ref": "left_face",
+          "from": 0.0,
+          "to": 85.0,
+          "source": "text",
+          "note": "磨 φ54.4×85 至图样尺寸（磨掉工序 6 的 C2 锥面）"
+        },
+        {
+          "type": "chamfer_outer",
+          "dia": 54.4,
+          "c": 2.0,
+          "z_ref": "left_face",
+          "source": "text",
+          "note": "磨后按图样重倒左端 C2"
+        }
+      ]
+    },
+    {
+      "no": "9",
+      "name": "划线",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "10",
+      "name": "铣",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "mill_keyway",
+          "dia": 54.4,
+          "depth": 6.9,
+          "width": 18.0,
+          "z_ref": "left_face",
+          "from": 6.0,
+          "to": 79.0,
+          "source": "derived",
+          "assumption": "A4",
+          "note": "φ54.4 段键槽：长 73 在 85 段内居中（(85-73)/2=6），深 6.9（d-t=47.5），宽 18"
+        },
+        {
+          "type": "mill_keyway",
+          "dia": 80.0,
+          "depth": 7.0,
+          "width": 18.0,
+          "z_ref": "left_face",
+          "from": 252.5,
+          "to": 319.5,
+          "source": "derived",
+          "assumption": "A4",
+          "note": "φ80 段键槽：长 67，两端各留 5.5（该段 247..325，自左端面 252.5..319.5），深 7.0，宽 18"
+        }
+      ]
+    },
+    {
+      "no": "11",
+      "name": "检验",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "12",
+      "name": "入库",
+      "kind": "neutral",
+      "actions": []
+    }
+  ]
+}

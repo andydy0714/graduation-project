@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "part": "定位销轴_DingWeiXiaoZhou",
-  "plan_sha1": "9e8d3279e78f852d98063e8b2700a90081cef4f3",
+  "plan_sha1": "ac6adc0c8e9467e9700c1882acf6110d790ae151",
   "ops": [
     {
       "no": "1",
@@ -10,12 +10,17 @@
       "kind": "neutral",
       "method": "下料",
       "target": "",
-      "size": { "items": [], "note": "" },
+      "size": {
+        "items": [],
+        "note": ""
+      },
       "datum": "",
       "fixture": "",
       "source": "text",
       "bodies": [],
-      "not_modeled": ["R5"],
+      "not_modeled": [
+        "R5"
+      ],
       "pending": ""
     },
     {
@@ -37,7 +42,10 @@
           {
             "what": "len",
             "value": 8.0,
-            "tol": [0.0, 1.0],
+            "tol": [
+              0.0,
+              1.0
+            ],
             "role": "intermediate",
             "source": "text",
             "note": "φ24 段长"
@@ -102,7 +110,7 @@
     {
       "no": "4",
       "name": "精车",
-      "text": "以 φ21mm 外圆定位夹紧车外圆 φ24mm 尺寸至 φ20(+0.4/+0.3)mm，长度为 10mm，车退刀槽 φ18mm×2mm。车端面，保外圆 φ20(+0.4/+0.3)mm 总长为 10(-0.3/-0.4)mm。将尺寸 φ33mm 车至图样尺寸 φ30mm，钻中心孔 A2",
+      "text": "以 φ21mm 外圆定位夹紧车外圆 φ24mm 尺寸至 φ20(+0.4/+0.3)mm，长度为 10mm，车退刀槽 φ18mm×2mm。车端面，保外圆 φ20(+0.4/+0.3)mm 总长为 10(-0.3/-0.4)mm，φ20 外圆端部倒角 C1。将尺寸 φ33mm 车至图样尺寸 φ30mm，钻中心孔 A2",
       "kind": "removal",
       "method": "精车",
       "target": "φ20 定位轴颈、退刀槽、端面、φ30 台肩",
@@ -111,7 +119,10 @@
           {
             "what": "dia",
             "value": 20.0,
-            "tol": [0.3, 0.4],
+            "tol": [
+              0.3,
+              0.4
+            ],
             "role": "intermediate",
             "source": "text",
             "note": "车至 φ20(+0.4/+0.3)mm 属留磨量的中间尺寸，工序 7 磨到 φ20(+0.018/0)"
@@ -119,13 +130,28 @@
           {
             "what": "len",
             "value": 10.0,
-            "tol": [-0.4, -0.3],
+            "tol": [
+              -0.4,
+              -0.3
+            ],
             "role": "final",
             "source": "text",
             "note": "φ20 段长；图样给 10(-0.3/-0.4)"
           },
-          { "what": "width", "value": 2.0, "role": "final", "source": "text", "note": "退刀槽宽" },
-          { "what": "dia", "value": 18.0, "role": "final", "source": "text", "note": "退刀槽底径" },
+          {
+            "what": "width",
+            "value": 2.0,
+            "role": "final",
+            "source": "text",
+            "note": "退刀槽宽"
+          },
+          {
+            "what": "dia",
+            "value": 18.0,
+            "role": "final",
+            "source": "text",
+            "note": "退刀槽底径"
+          },
           {
             "what": "dia",
             "value": 30.0,
@@ -137,9 +163,8 @@
             "what": "chamfer",
             "value": 1.0,
             "role": "final",
-            "source": "geometry",
-            "must_call_tool": true,
-            "note": "φ20 端面 C1（成品 z0 端）：整条规程未提「倒角」→ 按 §三第 4 级从成品量取"
+            "source": "text",
+            "note": "φ20 外圆端部倒角 C1：2026-11-05 补进工序 4 原文（取自成品实测），现由文本直给"
           }
         ],
         "note": ""
@@ -148,13 +173,15 @@
       "fixture": "以 φ21mm 外圆定位夹紧",
       "source": "text",
       "bodies": [],
-      "not_modeled": ["R3"],
+      "not_modeled": [
+        "R3"
+      ],
       "pending": ""
     },
     {
       "no": "5",
       "name": "精车",
-      "text": "以 φ20(+0.4/+0.3)mm 外圆定位夹紧（垫上铜皮），车另一端外圆至 φ18(+0.4/+0.3)mm。车 φ30mm 外圆处长度尺寸为 5(+0.8/+0.6)mm，保证定位销轴总长为 30mm。车小头 φ15mm 处锥度。切退刀槽 φ16mm×2mm。钻中心孔 A2",
+      "text": "以 φ20(+0.4/+0.3)mm 外圆定位夹紧（垫上铜皮），车另一端外圆至 φ18(+0.4/+0.3)mm。车 φ30mm 外圆处长度尺寸为 5(+0.8/+0.6)mm，保证定位销轴总长为 30mm。车小头 φ15mm 处锥度，锥面长 3.5mm，φ15mm 平头长 1.5mm。切退刀槽 φ16mm×2mm。钻中心孔 A2",
       "kind": "removal",
       "method": "精车",
       "target": "另一端外圆、φ30 段长度、小头锥面、退刀槽",
@@ -163,7 +190,10 @@
           {
             "what": "dia",
             "value": 18.0,
-            "tol": [0.3, 0.4],
+            "tol": [
+              0.3,
+              0.4
+            ],
             "role": "intermediate",
             "source": "text",
             "note": "车至 φ18(+0.4/+0.3)mm 属留磨量的中间尺寸，工序 7 磨到 φ18(+0.018/0)"
@@ -171,12 +201,21 @@
           {
             "what": "len",
             "value": 5.0,
-            "tol": [0.6, 0.8],
+            "tol": [
+              0.6,
+              0.8
+            ],
             "role": "final",
             "source": "text",
             "note": "φ30 外圆处长度尺寸 5(+0.8/+0.6)"
           },
-          { "what": "len", "value": 30.0, "role": "final", "source": "text", "note": "定位销轴总长终值" },
+          {
+            "what": "len",
+            "value": 30.0,
+            "role": "final",
+            "source": "text",
+            "note": "定位销轴总长终值"
+          },
           {
             "what": "dia",
             "value": 15.0,
@@ -188,28 +227,40 @@
             "what": "len",
             "value": 3.5,
             "role": "final",
-            "source": "geometry",
-            "must_call_tool": true,
-            "note": "小头锥面轴向长度：文本只给「锥度」没给轴向尺寸 → 从成品量取（§三第 4 级）"
+            "source": "text",
+            "note": "小头锥面轴向长度：「锥面长 3.5mm」"
           },
           {
             "what": "len",
             "value": 1.5,
             "role": "final",
-            "source": "geometry",
-            "must_call_tool": true,
-            "note": "φ15 平头长：文本未给 → 从成品量取"
+            "source": "text",
+            "note": "φ15 平头长：「φ15mm 平头长 1.5mm」"
           },
-          { "what": "width", "value": 2.0, "role": "final", "source": "text", "note": "退刀槽宽" },
-          { "what": "dia", "value": 16.0, "role": "final", "source": "text", "note": "退刀槽底径" }
+          {
+            "what": "width",
+            "value": 2.0,
+            "role": "final",
+            "source": "text",
+            "note": "退刀槽宽"
+          },
+          {
+            "what": "dia",
+            "value": 16.0,
+            "role": "final",
+            "source": "text",
+            "note": "退刀槽底径"
+          }
         ],
         "note": ""
       },
       "datum": "φ20 外圆",
       "fixture": "以 φ20(+0.4/+0.3)mm 外圆定位夹紧（垫上铜皮）",
-      "source": "geometry",
+      "source": "text",
       "bodies": [],
-      "not_modeled": ["R3"],
+      "not_modeled": [
+        "R3"
+      ],
       "pending": ""
     },
     {
@@ -219,7 +270,10 @@
       "kind": "neutral",
       "method": "热处理",
       "target": "",
-      "size": { "items": [], "note": "" },
+      "size": {
+        "items": [],
+        "note": ""
+      },
       "datum": "",
       "fixture": "",
       "source": "text",
@@ -239,7 +293,10 @@
           {
             "what": "dia",
             "value": 20.0,
-            "tol": [0.0, 0.018],
+            "tol": [
+              0.0,
+              0.018
+            ],
             "role": "final",
             "source": "text",
             "note": "φ20 图样尺寸"
@@ -247,7 +304,10 @@
           {
             "what": "dia",
             "value": 18.0,
-            "tol": [0.0, 0.018],
+            "tol": [
+              0.0,
+              0.018
+            ],
             "role": "final",
             "source": "text",
             "note": "φ18 图样尺寸"
@@ -259,7 +319,9 @@
       "fixture": "两中心孔定位装夹工件",
       "source": "text",
       "bodies": [],
-      "not_modeled": ["R3"],
+      "not_modeled": [
+        "R3"
+      ],
       "pending": ""
     },
     {
@@ -269,7 +331,10 @@
       "kind": "neutral",
       "method": "检验",
       "target": "",
-      "size": { "items": [], "note": "" },
+      "size": {
+        "items": [],
+        "note": ""
+      },
       "datum": "",
       "fixture": "",
       "source": "text",
@@ -284,7 +349,10 @@
       "kind": "neutral",
       "method": "入库",
       "target": "",
-      "size": { "items": [], "note": "" },
+      "size": {
+        "items": [],
+        "note": ""
+      },
       "datum": "",
       "fixture": "",
       "source": "text",

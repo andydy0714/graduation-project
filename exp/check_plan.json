@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-10-05 18:11:04",
+  "checked_at": "2026-11-07 12:49:16",
   "tol_mm": 0.1,
   "geometry_checked": true,
   "parts": [
@@ -12,8 +12,7 @@
         "quasi_removal": 0,
         "pending": [],
         "sources": {
-          "text": 8,
-          "geometry": 1
+          "text": 9
         },
         "graded_total": 5
       },
@@ -34,8 +33,7 @@
         "quasi_removal": 0,
         "pending": [],
         "sources": {
-          "text": 5,
-          "geometry": 2
+          "text": 7
         },
         "graded_total": 3
       },
@@ -77,9 +75,8 @@
         "quasi_removal": 0,
         "pending": [],
         "sources": {
-          "text": 20,
-          "blank_minus_allowance": 5,
-          "geometry": 1
+          "text": 21,
+          "blank_minus_allowance": 5
         },
         "graded_total": 15
       },
@@ -100,8 +97,7 @@
         "quasi_removal": 0,
         "pending": [],
         "sources": {
-          "text": 5,
-          "geometry": 1
+          "text": 6
         },
         "graded_total": 2
       },
@@ -122,15 +118,14 @@
         "quasi_removal": 0,
         "pending": [],
         "sources": {
-          "text": 7,
-          "blank_minus_allowance": 4,
-          "geometry": 1
+          "text": 8,
+          "blank_minus_allowance": 4
         },
         "graded_total": 7
       },
       "geometry": {
-        "verified": 7,
-        "unverified": 13,
+        "verified": 9,
+        "unverified": 15,
         "exempt": 0,
         "exempt_values": []
       },
@@ -145,9 +140,8 @@
         "quasi_removal": 0,
         "pending": [],
         "sources": {
-          "text": 17,
-          "blank_minus_allowance": 1,
-          "geometry": 1
+          "text": 18,
+          "blank_minus_allowance": 1
         },
         "graded_total": 11
       },
@@ -196,7 +190,7 @@
       },
       "geometry": {
         "verified": 5,
-        "unverified": 8,
+        "unverified": 10,
         "exempt": 0,
         "exempt_values": []
       },
@@ -206,19 +200,18 @@
       "part": "齿圈_ZhiQuan",
       "counts": {
         "total": 12,
-        "removal": 4,
-        "neutral": 8,
+        "removal": 5,
+        "neutral": 7,
         "quasi_removal": 0,
         "pending": [],
         "sources": {
-          "text": 11,
-          "geometry": 1
+          "text": 12
         },
-        "graded_total": 4
+        "graded_total": 5
       },
       "geometry": {
-        "verified": 2,
-        "unverified": 4,
+        "verified": 4,
+        "unverified": 6,
         "exempt": 0,
         "exempt_values": []
       },

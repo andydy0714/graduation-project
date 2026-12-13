@@ -1,9 +1,13 @@
 {
   "schema_version": "1.0",
   "part": "铜套_TongTao",
-  "plan_sha1": "b4b422becab610069e27e504876a969d71c7f0d3",
+  "plan_sha1": "626f794997c3ccafc1d3a64326e2203f6840af1b",
   "stock": "毛坯_TongTao.step",
-  "frame": { "unit": "mm", "axis": "Z", "z_positive": "right" },
+  "frame": {
+    "unit": "mm",
+    "axis": "Z",
+    "z_positive": "right"
+  },
   "assumptions": [
     {
       "id": "A1",
@@ -41,13 +45,6 @@
           "to": 0.0,
           "source": "text",
           "note": "粗车外圆至 φ42，自右端面向内 20mm"
-        },
-        {
-          "type": "face_end",
-          "side": "+Z",
-          "target_length": 40.0,
-          "source": "pending",
-          "note": "粗车端面‘见平即可’，句中未给去除量；本版不执行，留给人工确认"
         },
         {
           "type": "drill",

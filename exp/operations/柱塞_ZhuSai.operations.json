@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "part": "柱塞_ZhuSai",
+  "plan_sha1": "9c6227a058eec8ec371960ccde83321a32544d2c",
+  "stock": "毛坯_ZhuSai.step",
+  "frame": { "unit": "mm", "axis": "Z", "z_positive": "right" },
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "工序 3/4 的中心孔 A2.5、工序 7 修研中心孔只作定位，几何上不体现（R3）。",
+      "scope": "execution"
+    },
+    {
+      "id": "A2",
+      "text": "工序 3 的「距右端面 4.5mm」指凸台根部的有效端面，且 4.5 是槽的近边距离：凸台长 10mm，槽底 φ17 不可能落在 φ8 凸台内；工序 9 切凸台、工序 10 磨右端面 0.5mm 后终值 4.0，与成品一致（R10）。",
+      "scope": "geometry"
+    },
+    {
+      "id": "A3",
+      "text": "文本的 C2 倒角在粗车序（工序 3/4）会被后续磨外圆、磨端面切小；按 R18 在最后一道磨端面之后按同值 C2 补倒，最终外圆两端都是 C2。",
+      "scope": "visual"
+    },
+    {
+      "id": "A4",
+      "text": "工序 10「磨右端面保证尺寸 4」是槽近边到右端面的距离，不是总长：工序 9 已把总长切到 120.6，工序 11 再把总长磨到 120，故工序 10 只磨掉 0.5mm（总长 120.1）。",
+      "scope": "geometry"
+    }
+  ],
+  "ops": [
+    { "no": "1", "name": "下料", "kind": "neutral", "actions": [] },
+    { "no": "2", "name": "热处理", "kind": "neutral", "actions": [] },
+    {
+      "no": "3",
+      "name": "车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 20.8,
+          "z_ref": "right_face",
+          "from": -142.0,
+          "to": 0.0,
+          "source": "text",
+          "note": "夹左端，车外圆至 φ20.8，全长"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 8.0,
+          "z_ref": "right_face",
+          "from": -10.0,
+          "to": 0.0,
+          "source": "text",
+          "note": "车右端工艺凸台 φ8×10（向材料内 10mm）"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 17.0,
+          "z_ref": "right_face",
+          "from": -17.5,
+          "to": -14.5,
+          "source": "derived",
+          "assumption": "A2",
+          "note": "外圆槽 φ17×3：凸台根部有效端面向内 4.5..7.5，即物理右端面向内 14.5..17.5"
+        }
+      ]
+    },
+    {
+      "no": "4",
+      "name": "车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "face_end",
+          "side": "-Z",
+          "target_length": 140.6,
+          "source": "text",
+          "note": "倒头，加工另一端面，保证总长 140.6"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 8.0,
+          "z_ref": "left_face",
+          "from": 0.0,
+          "to": 10.0,
+          "source": "text",
+          "note": "车左端工艺凸台 φ8×10；保证两凸台根部间有效长度 120.6"
+        }
+      ]
+    },
+    { "no": "5", "name": "热处理", "kind": "neutral", "actions": [] },
+    { "no": "6", "name": "冷处理", "kind": "neutral", "actions": [] },
+    { "no": "7", "name": "磨", "kind": "neutral", "actions": [] },
+    {
+      "no": "8",
+      "name": "精磨",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 20.0,
+          "z_ref": "left_face",
+          "from": 0.0,
+          "to": 140.6,
+          "source": "text",
+          "note": "两中心孔定位，磨 φ20 全长（凸台 φ8 与槽 φ17 不受影响）"
+        }
+      ]
+    },
+    {
+      "no": "9",
+      "name": "线切割",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "face_end",
+          "side": "+Z",
+          "target_length": 130.6,
+          "source": "derived",
+          "note": "切除右端工艺凸台：总长 140.6 → 130.6（只去 10mm 凸台，由 φ8×10 推出）"
+        },
+        {
+          "type": "face_end",
+          "side": "-Z",
+          "target_length": 120.6,
+          "source": "text",
+          "note": "切除左端工艺凸台：总长 130.6 → 120.6"
+        }
+      ]
+    },
+    {
+      "no": "10",
+      "name": "磨",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "face_end",
+          "side": "+Z",
+          "target_length": 120.1,
+          "source": "derived",
+          "assumption": "A4",
+          "note": "磨右端面 0.5mm，使槽近边到右端面为 4.0（总长 120.6 → 120.1）"
+        },
+        {
+          "type": "chamfer_outer",
+          "dia": 20.0,
+          "c": 2.0,
+          "z_ref": "right_face",
+          "at": 0.0,
+          "source": "derived",
+          "assumption": "A3",
+          "note": "右端外圆缘 C2：端面已到最终位置，按文本 C2 补倒"
+        }
+      ]
+    },
+    {
+      "no": "11",
+      "name": "磨",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "face_end",
+          "side": "-Z",
+          "target_length": 120.0,
+          "source": "text",
+          "note": "磨左端面，保证总长 120（120.1 → 120）"
+        },
+        {
+          "type": "chamfer_outer",
+          "dia": 20.0,
+          "c": 2.0,
+          "z_ref": "left_face",
+          "at": 0.0,
+          "source": "derived",
+          "assumption": "A3",
+          "note": "左端外圆缘 C2：端面已到最终位置，按文本 C2 补倒"
+        }
+      ]
+    },
+    { "no": "12", "name": "研磨", "kind": "neutral", "actions": [] },
+    { "no": "13", "name": "检验", "kind": "neutral", "actions": [] },
+    { "no": "14", "name": "入库", "kind": "neutral", "actions": [] }
+  ]
+}

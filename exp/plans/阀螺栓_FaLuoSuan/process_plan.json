@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "part": "阀螺栓_FaLuoSuan",
-  "plan_sha1": "27a13c5cb9ad3c122cdc281a91ae2c5aee4c46c2",
+  "plan_sha1": "05353f71978eca8e6acef901ec87545ab3a76efb",
   "ops": [
     {
       "no": "1",
@@ -10,12 +10,18 @@
       "kind": "neutral",
       "method": "下料",
       "target": "",
-      "size": { "items": [], "note": "" },
+      "size": {
+        "items": [],
+        "note": ""
+      },
       "datum": "",
       "fixture": "",
       "source": "text",
       "bodies": [],
-      "not_modeled": ["R5", "R6"],
+      "not_modeled": [
+        "R5",
+        "R6"
+      ],
       "pending": ""
     },
     {
@@ -25,7 +31,10 @@
       "kind": "neutral",
       "method": "热处理",
       "target": "",
-      "size": { "items": [], "note": "" },
+      "size": {
+        "items": [],
+        "note": ""
+      },
       "datum": "",
       "fixture": "",
       "source": "text",
@@ -36,17 +45,26 @@
     {
       "no": "3",
       "name": "车",
-      "text": "棒料穿过主轴孔用自定心卡盘夹紧，车端面、车 M20-7h 外径为 φ19.7~φ19.85mm，长 56mm，倒角 C1。车其余外圆各部，保 φ22(-0.025/-0.085)mm，长 20mm。车右端（按图样方向）M20-7h 外径 φ19.7mm~φ19.85mm，倒角 C1。车 R5 连接圆弧。切断保证总长 101mm",
+      "text": "棒料穿过主轴孔用自定心卡盘夹紧，车端面、车 M20-7h 外径为 φ19.7~φ19.85mm，长 56mm，倒角 C1。车其余外圆各部，保 φ22(-0.025/-0.085)mm；φ22 段长 10mm，两端各以 R5 连接圆弧过渡至 φ20，每处过渡轴向长 5mm（2mm φ20 直段 + 3mm R5 圆弧）。车右端（按图样方向）M20-7h 外径 φ19.7mm~φ19.85mm，长 24mm，倒角 C1。自左端面起尺寸链：56 + 5 + 10 + 5 + 24 = 100。切断保证总长 101mm",
       "kind": "removal",
       "method": "车",
       "target": "两端面、左端 M20 螺纹段、右端 M20 螺纹段、φ22 定位外圆、R5 过渡、切断",
       "size": {
         "items": [
-          { "what": "dia", "value": 20.0, "role": "final", "source": "text", "note": "M20-7h 名义大径（R1 建成光杆）" },
+          {
+            "what": "dia",
+            "value": 20.0,
+            "role": "final",
+            "source": "text",
+            "note": "M20-7h 名义大径（R1 建成光杆）"
+          },
           {
             "what": "dia",
             "value": 19.775,
-            "tol": [-0.075, 0.075],
+            "tol": [
+              -0.075,
+              0.075
+            ],
             "role": "intermediate",
             "source": "text",
             "note": "R9：文本「M20-7h 外径为 φ19.7~φ19.85mm」给的是车螺纹前坯料外径，取中值登记为工艺中间尺寸，不参与偏差判定"
@@ -56,24 +74,47 @@
             "value": 56.0,
             "role": "final",
             "source": "text",
-            "note": "左端 M20 段长（自左端面到 φ22 台肩，含 R5 过渡的起弧点）"
+            "note": "左端 M20 段长（自左端面到 R5 过渡起点）"
           },
           {
             "what": "dia",
             "value": 22.0,
-            "tol": [-0.085, -0.025],
+            "tol": [
+              -0.085,
+              -0.025
+            ],
             "role": "final",
             "source": "text",
             "note": "定位外圆"
           },
           {
             "what": "len",
-            "value": 20.0,
+            "value": 10.0,
             "role": "final",
             "source": "text",
-            "note": "φ22 段长 20mm：尺寸链 56|5|10|5|24 里的两处「5」是含 R5 圆弧的过渡段，纯 φ22 圆柱 15mm + 两段圆弧轴向各跨约 3mm"
+            "note": "φ22 段长 10mm（尺寸链 56|5|10|5|24 的中间项）"
           },
-          { "what": "radius", "value": 5.0, "role": "final", "source": "text", "note": "R5 连接圆弧（两处），半径文本给了" },
+          {
+            "what": "len",
+            "value": 5.0,
+            "role": "final",
+            "source": "text",
+            "note": "两处 R5 过渡各轴向长 5mm（2mm φ20 直段 + 3mm R5 圆弧）"
+          },
+          {
+            "what": "radius",
+            "value": 5.0,
+            "role": "final",
+            "source": "text",
+            "note": "R5 连接圆弧（两处），半径文本给了"
+          },
+          {
+            "what": "len",
+            "value": 24.0,
+            "role": "final",
+            "source": "text",
+            "note": "右端 M20 段长 24mm"
+          },
           {
             "what": "len",
             "value": 101.0,
@@ -86,16 +127,18 @@
             "value": 1.0,
             "role": "final",
             "source": "text",
-            "note": "文本两处「倒角 C1」：左端面那处是成品值（成品 z0 端 φ18/20）；右端那处倒在一次装夹的坯料端面上，工序 5 车右端面至 100 时被切掉，是工艺倒角"
+            "note": "文本两处「倒角 C1」：左端面那处是成品值；右端那处倒在一次装夹的坯料端面上，工序 5 车右端面至 100 时被切掉后按同值补倒（R21）"
           }
         ],
-        "note": ""
+        "note": "尺寸链 56 + 5 + 10 + 5 + 24 = 100；本序车到 101，切断保证总长 101"
       },
       "datum": "",
       "fixture": "棒料穿过主轴孔，用自定心卡盘夹紧",
       "source": "text",
       "bodies": [],
-      "not_modeled": ["R1"],
+      "not_modeled": [
+        "R1"
+      ],
       "pending": ""
     },
     {
@@ -121,7 +164,9 @@
       "fixture": "夹 φ22(-0.025/-0.085)mm 处（垫上铜皮），倒头一次",
       "source": "text",
       "bodies": [],
-      "not_modeled": ["R1"],
+      "not_modeled": [
+        "R1"
+      ],
       "pending": ""
     },
     {
@@ -133,10 +178,34 @@
       "target": "右端面、右端内孔、孔口坡口",
       "size": {
         "items": [
-          { "what": "len", "value": 100.0, "role": "final", "source": "text", "note": "总长终值" },
-          { "what": "dia", "value": 12.5, "role": "final", "source": "text", "note": "右端内孔" },
-          { "what": "depth", "value": 10.0, "role": "final", "source": "text", "note": "孔深" },
-          { "what": "angle", "value": 120.0, "role": "final", "source": "text", "note": "坡口角度" },
+          {
+            "what": "len",
+            "value": 100.0,
+            "role": "final",
+            "source": "text",
+            "note": "总长终值"
+          },
+          {
+            "what": "dia",
+            "value": 12.5,
+            "role": "final",
+            "source": "text",
+            "note": "右端内孔"
+          },
+          {
+            "what": "depth",
+            "value": 10.0,
+            "role": "final",
+            "source": "text",
+            "note": "孔深"
+          },
+          {
+            "what": "angle",
+            "value": 120.0,
+            "role": "final",
+            "source": "text",
+            "note": "坡口角度"
+          },
           {
             "what": "dia",
             "value": 16.5,
@@ -168,7 +237,10 @@
       "kind": "neutral",
       "method": "热处理",
       "target": "",
-      "size": { "items": [], "note": "" },
+      "size": {
+        "items": [],
+        "note": ""
+      },
       "datum": "",
       "fixture": "",
       "source": "text",
@@ -183,7 +255,10 @@
       "kind": "neutral",
       "method": "检验",
       "target": "",
-      "size": { "items": [], "note": "" },
+      "size": {
+        "items": [],
+        "note": ""
+      },
       "datum": "",
       "fixture": "",
       "source": "text",
@@ -198,7 +273,10 @@
       "kind": "neutral",
       "method": "入库",
       "target": "",
-      "size": { "items": [], "note": "" },
+      "size": {
+        "items": [],
+        "note": ""
+      },
       "datum": "",
       "fixture": "",
       "source": "text",

@@ -1,0 +1,436 @@
+{
+  "schema_version": "1.0",
+  "part": "连杆螺钉_LianGanLuoDing",
+  "plan_sha1": "bbbb8ead6b58d2efaf596b5345eaeba4d7963067",
+  "stock": "毛坯_LianGanLuoDing.step",
+  "frame": {
+    "unit": "mm",
+    "axis": "Z",
+    "z_positive": "right"
+  },
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "两端中心孔 A2.5 不建：成品 STEP 同样未建（GB/T 145 标准孔，不影响外形）；工序 5 记为中性。",
+      "scope": "execution"
+    },
+    {
+      "id": "A2",
+      "text": "M30×2-6g 按约定 1 车成大径 φ30 光圆柱，不车牙（R1）；φ30 杆段与螺纹段同径，连成一体。",
+      "scope": "execution"
+    },
+    {
+      "id": "A3",
+      "text": "工序 11 的头部 15.1 是留 0.1 磨量的工艺尺寸，工序 13 磨 φ45 右端面保证 15；动作词表没有内部端面磨削，重演把 0.1 并入工序 11 直接车到 15，工序 13 只磨 φ34.5→φ34。",
+      "scope": "execution"
+    },
+    {
+      "id": "A4",
+      "text": "根部圆角 R2/R1 按成品模型同样的 32 段弦线回转表示（build_parts 的 arc_points n=32），逐面比对才能与成品的 32 个小锥面一一配对；真圆弧会得到一张环面。",
+      "scope": "geometry"
+    },
+    {
+      "id": "A5",
+      "text": "两处工艺凸台按 φ25×7.5 建在毛坯两端（中心孔处），工序 14/15 用 face_end 铣平；原文 178.5 / 15.1 与 210 毛坯不能完全闭合，重演取图纸一致的边界（φ35 段为 15..190）。",
+      "scope": "execution"
+    },
+    {
+      "id": "A6",
+      "text": "2×φ6 是过径通孔（两孔互成 90°，端视图呈十字，共 4 个出口）。钻深写成 φ30 杆段直径 30 mm 再超钻 1 mm，即 31 mm，保证钻穿；原文只给孔径与轴线位置。",
+      "scope": "execution"
+    },
+    {
+      "id": "A7",
+      "text": "根部 R1/R2 由 fillet_outer 切出：圆角是保留材料，相邻圆柱的车削必须在切点停下（φ30 段 17..59、φ34.5 段 61..119，螺纹段从 121 起），把根部月牙余料留给圆角动作；所以车削的 from/to 比原文的整段各让出一个 R，属动作分解而非尺寸改动。",
+      "scope": "execution"
+    }
+  ],
+  "ops": [
+    {
+      "no": "1",
+      "name": "下料",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "2",
+      "name": "锻造",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "3",
+      "name": "热处理",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "4",
+      "name": "划线",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "5",
+      "name": "钻",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "6",
+      "name": "粗车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 37.0,
+          "z_ref": "right_face",
+          "from": -185.0,
+          "to": 0.0,
+          "source": "text",
+          "note": "毛坯杆部 φ41 车至 φ37，长 185（自右端面）"
+        }
+      ]
+    },
+    {
+      "no": "7",
+      "name": "粗车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 48.0,
+          "z_ref": "left_face",
+          "from": 0.0,
+          "to": 27.0,
+          "source": "text",
+          "note": "车头部毛坯 φ52 至 φ48（毛坯头部 27 长）"
+        }
+      ]
+    },
+    {
+      "no": "8",
+      "name": "热处理",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "9",
+      "name": "精车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "face_end",
+          "side": "+Z",
+          "target_length": 207.5,
+          "source": "derived",
+          "assumption": "A5",
+          "note": "右端面车到工艺凸台端（毛坯 210 -> 207.5，留 2.5 端面余量）"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 25.0,
+          "z_ref": "right_face",
+          "from": -7.5,
+          "to": 0.0,
+          "source": "text",
+          "note": "车工艺凸台（中心孔处）外圆 φ25，长 7.5"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 35.0,
+          "z_ref": "right_face",
+          "from": -182.5,
+          "to": -7.5,
+          "source": "text",
+          "note": "车 φ37 外圆至 φ35，与头部肩部相接"
+        }
+      ]
+    },
+    {
+      "no": "10",
+      "name": "精车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "face_end",
+          "side": "-Z",
+          "target_length": 205.0,
+          "source": "derived",
+          "assumption": "A5",
+          "note": "车左端面到工艺凸台端（-10 -> -7.5，总长 205）"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 25.0,
+          "z_ref": "left_face",
+          "from": 0.0,
+          "to": 7.5,
+          "source": "text",
+          "note": "车另一端工艺凸台（中心孔处）φ25，长 7.5"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 45.0,
+          "z_ref": "left_face",
+          "from": 7.5,
+          "to": 22.5,
+          "source": "text",
+          "note": "头部 φ48 车至图样尺寸 φ45（头部端面在凸台根部）"
+        },
+        {
+          "type": "chamfer_outer",
+          "dia": 45.0,
+          "c": 1.0,
+          "z_ref": "left_face",
+          "at": 7.5,
+          "source": "text",
+          "note": "头部端面倒角 C1"
+        }
+      ]
+    },
+    {
+      "no": "11",
+      "name": "精车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 30.0,
+          "z_ref": "right_face",
+          "from": -76.5,
+          "to": -7.5,
+          "source": "text",
+          "assumption": "A7",
+          "note": "车螺纹部分（M30 按大径 φ30）与 φ30 杆段，121..190：起点让出 z=120 处的 R1 根部（切点 121）"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 34.5,
+          "z_ref": "right_face",
+          "from": -136.5,
+          "to": -78.5,
+          "source": "derived",
+          "assumption": "A7",
+          "note": "车 φ34 段，留磨量 0.5 -> φ34.5，61..119：两端各让出 R1 根部 1mm"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 30.0,
+          "z_ref": "right_face",
+          "from": -180.5,
+          "to": -138.5,
+          "source": "text",
+          "assumption": "A7",
+          "note": "车 φ30 杆段，17..59（头部与 φ34 段之间）：两端各让出 R2/R1 根部"
+        },
+        {
+          "type": "fillet_outer",
+          "dia": 30.0,
+          "shoulder_dia": 45.0,
+          "radius": 2.0,
+          "side": "+Z",
+          "segments": 32,
+          "z_ref": "right_face",
+          "at": -182.5,
+          "source": "text",
+          "assumption": "A4",
+          "note": "φ45 与 φ30 连接处车 R2（台阶端面在 z=15）"
+        },
+        {
+          "type": "fillet_outer",
+          "dia": 30.0,
+          "shoulder_dia": 32.0,
+          "radius": 1.0,
+          "side": "-Z",
+          "segments": 32,
+          "z_ref": "right_face",
+          "at": -137.5,
+          "source": "text",
+          "assumption": "A4",
+          "note": "φ34 段左端根部车 R1（z=60，小圆柱在 -Z 侧）"
+        },
+        {
+          "type": "fillet_outer",
+          "dia": 30.0,
+          "shoulder_dia": 32.0,
+          "radius": 1.0,
+          "side": "+Z",
+          "segments": 32,
+          "z_ref": "right_face",
+          "at": -77.5,
+          "source": "text",
+          "assumption": "A4",
+          "note": "φ34 段右端根部车 R1（z=120，小圆柱在 +Z 侧）"
+        },
+        {
+          "type": "chamfer_outer",
+          "dia": 34.5,
+          "c": 1.0,
+          "z_ref": "left_face",
+          "at": 67.5,
+          "source": "text",
+          "note": "φ34 段左端面倒角 C1（在留磨尺寸上倒，工序 13 磨后重倒）"
+        },
+        {
+          "type": "chamfer_outer",
+          "dia": 34.5,
+          "c": 1.0,
+          "z_ref": "right_face",
+          "at": -77.5,
+          "source": "text",
+          "note": "φ34 段右端面倒角 C1（在留磨尺寸上倒，工序 13 磨后重倒）"
+        }
+      ]
+    },
+    {
+      "no": "12",
+      "name": "精车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 30.0,
+          "z_ref": "right_face",
+          "from": -47.5,
+          "to": -7.5,
+          "source": "text",
+          "note": "车螺纹 M30-6g（按大径 φ30 光圆柱），长 40"
+        },
+        {
+          "type": "chamfer_outer",
+          "dia": 30.0,
+          "c": 1.0,
+          "z_ref": "right_face",
+          "at": -7.5,
+          "source": "text",
+          "note": "螺纹端倒角 C1（端面在工艺凸台根部 z=190）"
+        }
+      ]
+    },
+    {
+      "no": "13",
+      "name": "磨",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 34.0,
+          "z_ref": "right_face",
+          "from": -136.5,
+          "to": -78.5,
+          "source": "text",
+          "assumption": "A7",
+          "note": "磨 φ34.5 至图样要求 φ34（61..119，两端 R1 根部不磨）"
+        },
+        {
+          "type": "chamfer_outer",
+          "dia": 34.0,
+          "c": 1.0,
+          "z_ref": "left_face",
+          "at": 67.5,
+          "source": "text",
+          "note": "磨后重倒 φ34 段左端 C1"
+        },
+        {
+          "type": "chamfer_outer",
+          "dia": 34.0,
+          "c": 1.0,
+          "z_ref": "right_face",
+          "at": -77.5,
+          "source": "text",
+          "note": "磨后重倒 φ34 段右端 C1"
+        }
+      ]
+    },
+    {
+      "no": "14",
+      "name": "铣",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "face_end",
+          "side": "+Z",
+          "target_length": 197.5,
+          "source": "derived",
+          "assumption": "A5",
+          "note": "铣螺纹一端中心孔工艺凸台，与螺纹端面平齐：切掉 +Z 凸台 7.5，保留 190 - (-7.5) = 197.5"
+        }
+      ]
+    },
+    {
+      "no": "15",
+      "name": "铣",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "face_end",
+          "side": "-Z",
+          "target_length": 190.0,
+          "source": "text",
+          "assumption": "A5",
+          "note": "铣头部一端工艺凸台，与 φ45 端面平齐（0），总长 190"
+        }
+      ]
+    },
+    {
+      "no": "16",
+      "name": "铣",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "mill_flats",
+          "across_flats": 42.0,
+          "z_ref": "left_face",
+          "from": 0.0,
+          "to": 15.0,
+          "source": "text",
+          "note": "铣 φ45 头部两扁，对边 42±0.1，覆盖头部 15 长"
+        }
+      ]
+    },
+    {
+      "no": "17",
+      "name": "钻",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "radial_hole",
+          "dia": 6.0,
+          "depth": 31.0,
+          "start_dia": 30.0,
+          "angle_deg": 0.0,
+          "z_ref": "left_face",
+          "center_offset": 165.0,
+          "source": "derived",
+          "assumption": "A6",
+          "note": "钻 2×φ6 过径孔之一（轴线距右端面 25，即轴向 165），沿 +X；深 30+1 超钻"
+        },
+        {
+          "type": "radial_hole",
+          "dia": 6.0,
+          "depth": 31.0,
+          "start_dia": 30.0,
+          "angle_deg": 90.0,
+          "z_ref": "left_face",
+          "center_offset": 165.0,
+          "source": "derived",
+          "assumption": "A6",
+          "note": "第二个 φ6 孔，与第一个互成 90°（端视图呈十字），沿 +Y；深 30+1 超钻"
+        }
+      ]
+    },
+    {
+      "no": "18",
+      "name": "检验",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "19",
+      "name": "入库",
+      "kind": "neutral",
+      "actions": []
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "part": "输出轴_ShuChuZhou",
-  "plan_sha1": "2e96a18f18b0e68bc8e1d47c5bb1fb685d29f316",
+  "plan_sha1": "ad96412250405de477e0aa0f8bc94c71c75cf9fd",
   "ops": [
     {
       "no": "1",
@@ -57,16 +57,20 @@
     {
       "no": "4",
       "name": "车",
-      "text": "倒头装夹工件，车端面保证总长 380mm，钻中心孔 B2.5，粗车外圆各部，留精加工余量 3mm，与工序 3 加工部分相接",
+      "text": "倒头装夹工件，车端面保证总长 380mm，钻中心孔 B2.5，粗车左端外圆（自左端面起 237mm 以内）至 φ85，直径留精加工余量 3mm，与工序 3 加工部分相接，工序 3 已见圆的 φ88 段不再车",
       "kind": "removal",
       "method": "车",
-      "target": "另一端面、另一端外圆各部",
+      "target": "左端外圆（自左端面起 0~237）至 φ85，保留工序 3 的 φ88 领圈",
       "size": {
         "items": [
           { "what": "len", "value": 380.0, "role": "final", "source": "text",
-            "note": "总长，成品亦为 380" }
+            "note": "总长，成品亦为 380" },
+          { "what": "dia", "value": 85.0, "role": "intermediate", "source": "text",
+            "note": "2026-11-07 补进规程文本：工序 3 见圆后 φ88 直径留精加工余量 3mm → φ85" },
+          { "what": "len", "value": 237.0, "role": "intermediate", "source": "text",
+            "note": "2026-11-07 补进规程文本：粗车止于左端 φ70×75 段末端（85+77+75），不车工序 3 的 φ88 领圈" }
         ],
-        "note": "「粗车外圆各部，留精加工余量 3mm」= 成品 + 3，需从成品量取（R8 / R11）；「与工序 3 加工部分相接」= 与工序 3 的同一批目标尺寸相接，不是新尺寸"
+        "note": "「与工序 3 加工部分相接」的停点与粗车直径 2026-11-07 写明：0~237、φ85；φ88 领圈由工序 5/6 两侧停在同一处自然保留"
       },
       "datum": "",
       "fixture": "倒头装夹工件",
@@ -78,10 +82,10 @@
     {
       "no": "5",
       "name": "精车",
-      "text": "夹左端，顶右端，精车右端各部，其中 φ60(+0.024/+0.011)mm × 35mm、φ80(+0.021/+0.002)mm × 78mm 处分别留磨削余量 0.8mm",
+      "text": "夹左端，顶右端，精车右端各部：自右端面起 φ60(+0.024/+0.011)mm × 35mm、φ70mm × 20mm、φ80(+0.021/+0.002)mm × 78mm，其中 φ60、φ80 处分别留磨削余量 0.8mm，φ70 按图样尺寸直接车出，右端 φ60 外圆端部倒角 C2",
       "kind": "removal",
       "method": "精车",
-      "target": "右端外圆（φ60×35、φ80×78）及其余各部",
+      "target": "右端外圆（自右端面起 φ60×35、φ70×20、φ80×78）",
       "size": {
         "items": [
           { "what": "dia", "value": 60.8, "role": "intermediate", "source": "blank_minus_allowance",
@@ -93,11 +97,14 @@
             "note": "成品 φ80 + 0.8（R11）" },
           { "what": "dia", "value": 80.0, "tol": [0.002, 0.021], "role": "final", "source": "text" },
           { "what": "len", "value": 78.0, "role": "final", "source": "text" },
-          { "what": "chamfer", "value": 2.0, "role": "final", "source": "geometry",
-            "must_call_tool": true,
-            "note": "φ60 端面 C2（成品 z378 端）：整条规程未提「倒角」→ 按 §三第 4 级从成品量取" }
+          { "what": "chamfer", "value": 2.0, "role": "final", "source": "text",
+
+            "note": "φ60 外圆端部 C2（2026-11-05 补进规程文本，取自成品实测 z=378 端）" },
+          { "what": "dia", "value": 70.0, "role": "final", "source": "text",
+            "note": "2026-11-07 补进规程文本，取自成品实测 z=325~345" },
+          { "what": "len", "value": 20.0, "role": "final", "source": "text" }
         ],
-        "note": "「精车右端各部」中未列出的部位需从成品量取（R8）"
+        "note": "2026-11-07 按成品轴向链改写：自右端面起逐段累加，φ70×20 位于 φ60×35 与 φ80×78 之间"
       },
       "datum": "右端中心孔",
       "fixture": "夹左端，顶右端",
@@ -109,10 +116,10 @@
     {
       "no": "6",
       "name": "精车",
-      "text": "倒头，一夹一顶精车另一端各部，其中 φ54.4(+0.05/0)mm × 85mm、φ60(+0.024/+0.011)mm × 77mm 处分别留磨削余量 0.8mm",
+      "text": "倒头，一夹一顶精车另一端各部：自左端面起 φ54.4(+0.05/0)mm × 85mm、φ60(+0.024/+0.011)mm × 77mm、φ70mm × 75mm，其中 φ54.4、φ60 处分别留磨削余量 0.8mm，φ70 按图样尺寸直接车出，φ54.4 外圆端部倒角 C2",
       "kind": "removal",
       "method": "精车",
-      "target": "另一端外圆（φ54.4×85、φ60×77）及其余各部",
+      "target": "另一端外圆（自左端面起 φ54.4×85、φ60×77、φ70×75）",
       "size": {
         "items": [
           { "what": "dia", "value": 54.4, "tol": [0.0, 0.05], "role": "final", "source": "text" },
@@ -123,11 +130,14 @@
           { "what": "len", "value": 77.0, "role": "final", "source": "text" },
           { "what": "dia", "value": 60.8, "role": "intermediate", "source": "blank_minus_allowance",
             "note": "成品 φ60 + 0.8（R11）" },
-          { "what": "chamfer", "value": 2.0, "role": "final", "source": "geometry",
-            "must_call_tool": true,
-            "note": "φ54.4 端面 C2（成品 z0 端）：整条规程未提「倒角」→ 按 §三第 4 级从成品量取" }
+          { "what": "chamfer", "value": 2.0, "role": "final", "source": "text",
+
+            "note": "φ54.4 外圆端部 C2（2026-11-05 补进规程文本，取自成品实测 z=0 端）" },
+          { "what": "dia", "value": 70.0, "role": "final", "source": "text",
+            "note": "2026-11-07 补进规程文本，取自成品实测 z=162~237" },
+          { "what": "len", "value": 75.0, "role": "final", "source": "text" }
         ],
-        "note": "「另一端各部」中未列出的部位需从成品量取（R8）"
+        "note": "2026-11-07 按成品轴向链改写：自左端面起逐段累加，φ70×75 紧接 φ60×77"
       },
       "datum": "两端中心孔",
       "fixture": "倒头，一夹一顶",
@@ -197,25 +207,25 @@
     {
       "no": "10",
       "name": "铣",
-      "text": "铣 18(0/-0.043)mm 键槽两处",
+      "text": "铣 18(0/-0.043)mm 键槽两处：φ54.4 段键槽长 73mm、深 6.9mm、沿该段居中；φ80 段键槽长 67mm、深 7.0mm、两端各留 5.5mm",
       "kind": "removal",
       "method": "铣",
       "target": "两处键槽",
       "size": {
         "items": [
           { "what": "width", "value": 18.0, "tol": [-0.043, 0.0], "role": "final", "source": "text" },
-          { "what": "len", "value": 73.0, "role": "final", "source": "geometry", "must_call_tool": true,
-            "note": "φ54.4 段键槽长，居中，文本未给 → 从成品量取" },
-          { "what": "depth", "value": 6.9, "role": "final", "source": "geometry", "must_call_tool": true },
-          { "what": "len", "value": 67.0, "role": "final", "source": "geometry", "must_call_tool": true,
-            "note": "φ80 段键槽长，两端各留 5.5" },
-          { "what": "depth", "value": 7.0, "role": "final", "source": "geometry", "must_call_tool": true }
+          { "what": "len", "value": 73.0, "role": "final", "source": "text", 
+            "note": "φ54.4 段键槽长 73mm、沿该段居中（2026-11-05 补进规程文本，取自成品实测）" },
+          { "what": "depth", "value": 6.9, "role": "final", "source": "text", "note": "φ54.4 段键槽深 6.9mm（2026-11-05 补进规程文本，取自成品实测）"},
+          { "what": "len", "value": 67.0, "role": "final", "source": "text", 
+            "note": "φ80 段键槽长 67mm、两端各留 5.5mm（2026-11-05 补进规程文本，取自成品实测）" },
+          { "what": "depth", "value": 7.0, "role": "final", "source": "text", "note": "φ80 段键槽深 7.0mm（2026-11-05 补进规程文本，取自成品实测）"}
         ],
-        "note": "键槽的长 / 深 / 位置文本未给，从成品量取（R8 第 4 级）"
+        "note": "键槽的长 / 深 / 位置已于 2026-11-05 补进规程文本（取自成品实测）"
       },
       "datum": "",
       "fixture": "",
-      "source": "geometry",
+      "source": "text",
       "bodies": [],
       "not_modeled": [],
       "pending": ""

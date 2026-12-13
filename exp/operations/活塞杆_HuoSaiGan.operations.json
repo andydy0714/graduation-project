@@ -1,0 +1,445 @@
+{
+  "schema_version": "1.0",
+  "part": "活塞杆_HuoSaiGan",
+  "plan_sha1": "dd587f6e0ee02e6d3bc8bb39f30a5c6d6a8eb2bf",
+  "stock": "毛坯_HuoSaiGan.step",
+  "frame": {
+    "unit": "mm",
+    "axis": "Z",
+    "z_positive": "right"
+  },
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "两端中心孔 B2.5 不建：成品 STEP 同样未建（GB/T 145 标准孔，不影响外形）。工序 5 的钻中心孔记为中性。",
+      "scope": "execution"
+    },
+    {
+      "id": "A2",
+      "text": "六方对角圆取精确值 41/√3 = 23.67153（原文图注 47.34 为四舍五入，端面处取精确值避免 μm 级残片）；六方角向取一侧扁面法向 +X（原文未给）。",
+      "scope": "geometry"
+    },
+    {
+      "id": "A3",
+      "text": "M39×2-6g 按约定 1 车成大径 φ39 光圆柱，不车牙（R1）。",
+      "scope": "execution"
+    },
+    {
+      "id": "A4",
+      "text": "加工余量按直径计：M39 车到 φ40（+1），φ50 及 1:20 锥面整体外移 0.5 → φ51/φ48；粗磨留 φ50.1/φ47.1，半精磨留 φ50.05/φ47.05。原文只写「直径方向留加工余量 1mm」「留磨量 0.08~0.10」等，具体分配属执行假设。",
+      "scope": "execution"
+    },
+    {
+      "id": "A5",
+      "text": "工序 9 切试片 6mm 落在右端，随后工序 10 车另一端面保证总长 1090；成品在重演坐标中右端面为总长基准。",
+      "scope": "execution"
+    },
+    {
+      "id": "A6",
+      "text": "1:20 锥面：大端 φ50、锥面长 60（自 φ50 段末端 965 起），按 1:20 反算小端 φ47；成品图 4-5 与尺寸链一致。",
+      "scope": "geometry"
+    }
+  ],
+  "ops": [
+    {
+      "no": "1",
+      "name": "下料",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "2",
+      "name": "锻造",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "3",
+      "name": "热处理",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "4",
+      "name": "划线",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "5",
+      "name": "钳工",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "6",
+      "name": "粗车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 55.0,
+          "z_ref": "left_face",
+          "from": 0.0,
+          "to": 600.0,
+          "source": "text",
+          "note": "夹一端，粗车外圆至 φ55（左半段，与工序 7 在中部搭接）"
+        }
+      ]
+    },
+    {
+      "no": "7",
+      "name": "粗车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 55.0,
+          "z_ref": "right_face",
+          "from": -600.0,
+          "to": 0.0,
+          "source": "text",
+          "note": "倒头粗车外圆至 φ55，与工序 6 加工处相接（右半段）"
+        }
+      ]
+    },
+    {
+      "no": "8",
+      "name": "热处理",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "9",
+      "name": "粗车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "face_end",
+          "side": "+Z",
+          "target_length": 1144.0,
+          "source": "derived",
+          "assumption": "A5",
+          "note": "切下右端 6mm 试片：毛坯 1150 -> 1144，端面车平"
+        }
+      ]
+    },
+    {
+      "no": "10",
+      "name": "粗车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "face_end",
+          "side": "-Z",
+          "target_length": 1090.0,
+          "source": "text",
+          "note": "倒头车端面保证总长 1090（右端面为总长基准）"
+        }
+      ]
+    },
+    {
+      "no": "11",
+      "name": "精车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 40.0,
+          "z_ref": "right_face",
+          "from": -60.0,
+          "to": 0.0,
+          "source": "derived",
+          "assumption": "A4",
+          "note": "车右端 M39×2-6g 外径，直径留 1mm -> φ40，长 60"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 51.0,
+          "z_ref": "right_face",
+          "from": -895.0,
+          "to": -125.0,
+          "source": "derived",
+          "assumption": "A4",
+          "note": "车 φ50×770，直径留 1mm -> φ51（自右端面 125..895）"
+        },
+        {
+          "type": "turn_taper",
+          "dia_start": 51.0,
+          "dia_end": 48.0,
+          "z_ref": "right_face",
+          "from": -125.0,
+          "to": -65.0,
+          "source": "derived",
+          "assumption": "A4",
+          "note": "车 1:20 锥面（φ50->φ47 整体 +1mm -> φ51->φ48），长 60"
+        }
+      ]
+    },
+    {
+      "no": "12",
+      "name": "精车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 40.0,
+          "z_ref": "left_face",
+          "from": 0.0,
+          "to": 100.0,
+          "source": "derived",
+          "assumption": "A4",
+          "note": "车左端 M39×2-6g 外径，直径留 1mm -> φ40，长 100"
+        },
+        {
+          "type": "turn_taper",
+          "dia_start": 36.0,
+          "dia_end": 47.343051,
+          "z_ref": "left_face",
+          "from": 107.0,
+          "to": 117.0,
+          "source": "derived",
+          "assumption": "A2",
+          "note": "30° 锥面：φ36 涨到六方对角圆 41/√3（φ47.343），长 10"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 48.0,
+          "z_ref": "left_face",
+          "from": 117.0,
+          "to": 185.0,
+          "source": "text",
+          "note": "六方处外径车至 φ48（略大于对角圆 φ47.343），段长 68"
+        },
+        {
+          "type": "turn_taper",
+          "dia_start": 47.343051,
+          "dia_end": 50.0,
+          "z_ref": "left_face",
+          "from": 185.0,
+          "to": 195.0,
+          "source": "derived",
+          "assumption": "A2",
+          "note": "六方与 φ50 连接的锥度：对角圆 φ47.343 -> φ50，长 10"
+        }
+      ]
+    },
+    {
+      "no": "13",
+      "name": "磨",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "14",
+      "name": "粗磨",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 50.1,
+          "z_ref": "left_face",
+          "from": 195.0,
+          "to": 965.0,
+          "source": "derived",
+          "assumption": "A4",
+          "note": "粗磨 φ50×770，留磨量 0.1（按直径）-> φ50.1"
+        }
+      ]
+    },
+    {
+      "no": "15",
+      "name": "粗磨",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_taper",
+          "dia_start": 50.1,
+          "dia_end": 47.1,
+          "z_ref": "left_face",
+          "from": 965.0,
+          "to": 1025.0,
+          "source": "derived",
+          "assumption": "A4",
+          "note": "粗磨 1:20 锥度，留磨量 0.1 -> φ50.1/φ47.1"
+        }
+      ]
+    },
+    {
+      "no": "16",
+      "name": "车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 39.0,
+          "z_ref": "right_face",
+          "from": -60.0,
+          "to": 0.0,
+          "source": "text",
+          "note": "车右端螺纹 M39×2-6g（按大径 φ39 光圆柱），长 60"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 36.0,
+          "z_ref": "right_face",
+          "from": -65.0,
+          "to": -60.0,
+          "source": "text",
+          "note": "切槽 5mm × φ36"
+        },
+        {
+          "type": "chamfer_outer",
+          "dia": 39.0,
+          "c": 1.0,
+          "z_ref": "right_face",
+          "source": "text",
+          "note": "右端倒角 C1"
+        }
+      ]
+    },
+    {
+      "no": "17",
+      "name": "车",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 39.0,
+          "z_ref": "left_face",
+          "from": 0.0,
+          "to": 100.0,
+          "source": "text",
+          "note": "车左端螺纹 M39×2-6g（按大径 φ39 光圆柱），长 100"
+        },
+        {
+          "type": "turn_outer",
+          "dia": 36.0,
+          "z_ref": "left_face",
+          "from": 100.0,
+          "to": 107.0,
+          "source": "text",
+          "note": "切槽 7mm × φ36"
+        },
+        {
+          "type": "chamfer_outer",
+          "dia": 39.0,
+          "c": 2.0,
+          "z_ref": "left_face",
+          "source": "text",
+          "note": "左端倒角 C2"
+        }
+      ]
+    },
+    {
+      "no": "18",
+      "name": "磨",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "19",
+      "name": "半精磨",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 50.05,
+          "z_ref": "left_face",
+          "from": 195.0,
+          "to": 965.0,
+          "source": "derived",
+          "assumption": "A4",
+          "note": "半精磨 φ50×770，留精磨量 0.05 -> φ50.05"
+        }
+      ]
+    },
+    {
+      "no": "20",
+      "name": "半精磨",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_taper",
+          "dia_start": 50.05,
+          "dia_end": 47.05,
+          "z_ref": "left_face",
+          "from": 965.0,
+          "to": 1025.0,
+          "source": "derived",
+          "assumption": "A4",
+          "note": "半精磨 1:20 锥度，留精磨量 0.05 -> φ50.05/φ47.05"
+        }
+      ]
+    },
+    {
+      "no": "21",
+      "name": "热处理",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "22",
+      "name": "铣",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "mill_hex",
+          "across_flats": 41.0,
+          "z_ref": "left_face",
+          "from": 117.0,
+          "to": 185.0,
+          "source": "text",
+          "assumption": "A2",
+          "note": "铣六方 41×41，六方段长 68"
+        }
+      ]
+    },
+    {
+      "no": "23",
+      "name": "精磨",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_outer",
+          "dia": 50.0,
+          "z_ref": "left_face",
+          "from": 195.0,
+          "to": 965.0,
+          "source": "text",
+          "note": "精磨 φ50×770 至图样尺寸"
+        }
+      ]
+    },
+    {
+      "no": "24",
+      "name": "精磨",
+      "kind": "removal",
+      "actions": [
+        {
+          "type": "turn_taper",
+          "dia_start": 50.0,
+          "dia_end": 47.0,
+          "z_ref": "left_face",
+          "from": 965.0,
+          "to": 1025.0,
+          "source": "derived",
+          "note": "精磨 1:20 锥度至图样尺寸（φ50 -> φ47，60mm 内变化 3mm）",
+          "assumption": "A6"
+        }
+      ]
+    },
+    {
+      "no": "25",
+      "name": "检验",
+      "kind": "neutral",
+      "actions": []
+    },
+    {
+      "no": "26",
+      "name": "入库",
+      "kind": "neutral",
+      "actions": []
+    }
+  ]
+}
